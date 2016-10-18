@@ -7,15 +7,15 @@ subutai [global options] command [command options] [arguments...]
 #### Attach
 `attach [options] <container name>` - attach to container
 
-Example: 
-
-     subutai attach container1
-
 Options:
 
     -c	attach with clear environment 
     -x	use x86 personality
     -r	connect as regular user
+
+Example: 
+
+     subutai attach container1
 
 Description:
 
@@ -25,14 +25,14 @@ ___
 #### Backup
 `backup [options] <container name>` - backup Subutai container
 
-Example:
-
-    subutai backup container1
-
 Options:
 
     --full	make full backup  
     --stop	stop container at the time of backup
+
+Example:
+
+    subutai backup container1
 
 Description:
 
@@ -56,15 +56,16 @@ ___
 #### Clone
 `clone [options] <template> <container>` - clone Subutai container
 
-Example:
-  
-    subutai clone master container1
-
 Options:  
 
     -i "<IPv4>/<mask> <vlan tag>"	            set container IP address and VLAN
     -e <string id>	                            set environment id for container    
     -t <string token>	                        token to verify with MH  
+
+Examples:
+  
+    subutai clone master container1
+    subutai clone -i "192.168.0.200/24 10" zabbix z1
 
 Description:
 
@@ -98,29 +99,242 @@ Description:
 
 Daemon command starts Subutai agent process which intends to establish connection with SS Management server.
 
-!!! Link to page with SS <-> Agent communication document !!!
+!!! Link to page with Agent documentation !!!
+___
+#### Demote
+`demote [options] <template>` - demote Subutai template
+
+Options:
+
+    -i "<IPv4>/<mask>"	   IP address
+    -v <string id>	       VLAN tag
+
+Examples:
+
+    subutai demote master
+    subutai demote -i "10.10.0.100/24" openjre8
+
+Description:
+
+Subutai template is a container with several specific differences, such as read-only filesystem, standard configuration file, absent network component, etc. Obviously, template can not be started and run without "converting" it to regular container - this is exact "demote" command purpose.  
+Demoted container will use NAT network interface and dynamic IP address if opposite options are not specified.
+___
+#### Destroy
+`destroy <instance>` - destroy Subutai container or template
+
+Example:
+
+    subutai destroy container1
+
+Description:
+
+Simply destroys everything related to certain Subutai instance (container or template): data, network, configs, etc.  
+Destroy command always run each step in "force" mode to provide reliable deletion result; even if some instance components were already removed, destroy command will perform all operations again ignoring possible underlying errors.   
+___
+#### Export
+`export [options] <container>` - export Subutai container
+
+Options:
+
+    -v <string version>	    template version
+    -s <string size>	template preferred size ("tiny", "small", "medium", "large", "huge")
+
+Examples:
+
+    subutai export container1
+    subutai export -v 1.0.1-beta -s medium container2
+
+Description:
+
+Export prepares template archive located at `/mnt/lib/lxc/tmpdir/` path which can be moved to another Subutai peer and deployed as ready-to-use template or uploaded to Subutai template global repository to make it widely available.  
+Export consist of two steps: container promotion to template and template export to archive.  
+Options which possibly may be passed to export operation, intends to write custom config values to template metadata to provide additional information about template: preferred size will be used by SS Management to build environment from this template, version may be specified in import command to use certain version of template 
+___
+#### Import
+`import	[options] <template>` - import Subutai template
+
+Options:
+
+    --torrent	         use BitTorrent for downloading (experimental)
+    -v <string version>	 template version
+    -t <string token>	 token to access private templates in global repository
+
+Examples:
+
+    subutai import master
+    subutai import -v 4.0.2-dev management
+
+Description:
+
+Import command deploys Subutai template on server. Import algorithm works with both: global template repository and local directory to provide more flexibility in work with official and custom templates. Official templates in global repository has higher priority for import operation than custom artifacts.  
+If Subutai server working without Internet access or it is not possible to upload custom template to repository, filesystem path `/mnt/lib/lxc/tmpdir/` should be used as local repository; import checks this directory if requested template or repository itself is not available.  
+Also, import binding is responsible for security matters of underlying operations. Besides using strict SSL connection check between Subutai and server, each template in global repository has it's own MD5 hash sum signed with author's GPG key. Import executes different integrity and authenticity checks of template transparent to the user to protect system from all possible risks related to data transfer over the network.  
+Template version may be specified as option `-v` to import command. By default import retrieves latest available template from repository.  
+Repository supports public, shared and private type of files. Import without specifying repository secure token has access only to public templates.  
+
+`subutai import management` is a special operation which differs from import of another templates. Besides usual template deployment, "import management" demotes template, starts container, transforms host network, forwards few host ports, etc.
+
+!!! Link to doc with detailed import explanation !!!   
+___
+#### Hostname
+`hostname` - Set hostname of container or host
+
 ___
 
+#### List
+`list [options]` - list Subutai instances
 
-* daemon		start an agent
-* demote		demote Subutai container
-* destroy		destroy Subutai container
-* export		export Subutai container
-* import		import Subutai template
-* hostname		Set hostname of container or host
-* list		list Subutai container
-* management_network	configure management network
-* metrics		list Subutai container
-* network		containerName set/remove/list network vlan id
-* promote		promote Subutai container
-* proxy		Subutai reverse proxy
-* quota		set quotas for Subutai container
-* register		register Subutai container
-* rename		rename Subutai container
-* restore		restore Subutai container
-* stats		statistics from host
-* start		start Subutai container
-* stop		stop Subutai container
-* tunnel		SSH tunnel management
-* unregister		unregister Subutai container
-* update		update Subutai management, container or Resource host
+Options:
+
+    -c	containers only
+    -t	templates only
+    -i	detailed container info
+    -a	with ancestors
+    -p	with parent
+
+Examples:
+
+    subutai list -i
+    subutai list -t -p
+
+Description:
+
+List command shows Subutai instances with different information, such as IP address, parent template, etc.
+___
+#### Management_network
+`management_network [options]` - configure Subutai management network
+
+Options:
+
+Examples:
+
+Description:
+
+___
+#### Metrics
+` metrics -s <start date> -e <end date> <instance>` - get instance metrics
+
+Examples:
+
+    subutai metrics localhost -s "2016-10-18 09:00:00" -e "2016-10-18 10:30:00"
+    subutai metrics container1 -s "2016-10-12 04:30:00" -e "2016-10-18 22:40:00" 
+
+Description:
+
+___
+#### Network
+DEPRECATED(?)
+___
+#### Promote
+`promote <container>` - promote Subutai container
+
+Example:
+
+    subutai promote container1
+
+Description:
+
+___
+#### Proxy
+`proxy <add|check|del> <vlan tag> <options>` - Subutai reverse proxy configuration
+
+Options:
+
+    Add:
+    --domain|-d <string domain>	    add domain to VLAN
+    --host|-h <string IP>	        add host to domain on VLAN
+    --policy|-p <string policy>	    set load balance policy (rr|lb|hash)
+    --file|-f <path to .pem file>	pem certificate file
+   
+    Del:
+    --domain|-d			    delete domain from VLAN
+    --host|-h <string IP>	delete host from domain on VLAN
+
+    Check:
+    --domain|-d			    check domain on VLAN
+    --host|-h <string IP>	check hosts in domain on vlan
+
+Examples:
+
+Description:
+
+___
+#### Quota
+`quota [options] <container> <resource> -s <quota>` - set resource quotas for Subutai container
+
+Options:
+
+    -t <value> alert threshold value
+
+Examples:
+
+Description:
+
+___
+#### Register
+DEPRECATED
+___ 
+#### Rename
+`rename <old name> <new name>` - rename Subutai container
+
+Example:
+
+Description:
+
+___
+#### Restore
+`restore <container> -d <UTC date> -c <new container>` - restore Subutai container from backup
+
+Example:
+
+Description:
+
+___
+#### Stats
+`stats` - statistics from host
+
+Examples:
+
+Description:
+
+___
+#### Start
+`start` - start Subutai container
+
+Example:
+
+Description:
+
+___
+#### Stop
+`stop` - stop Subutai container
+
+Example:
+
+Description:
+
+___
+#### Tunnel
+`tunnel` - SSH tunnel management
+
+Options:
+
+Examples:
+
+Description:
+
+___
+#### Unregister
+DEPRECATED
+
+___
+#### Update
+`update` - update Subutai management, container or Resource host
+
+Options:
+
+Examples:
+
+Description:
+
+___
