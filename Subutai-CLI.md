@@ -177,8 +177,15 @@ Repository supports public, shared and private type of files. Import without spe
 !!! Link to doc with detailed import explanation !!!   
 ___
 #### Hostname
-`hostname` - Set hostname of container or host
+`hostname <old name> <new name>` - Set hostname of container or host
 
+Example:
+
+    subutai hostname container1 c1
+
+Description:
+
+Hostname command changes container or host configs to apply new name for host. Used for internal SS purposes.
 ___
 
 #### List
@@ -202,11 +209,38 @@ Description:
 List command shows Subutai instances with different information, such as IP address, parent template, etc.
 ___
 #### Management_network
-`management_network [options]` - configure Subutai management network
+`management_network <detect|tunnel|p2p> [options]` - configure Subutai management network
 
 Options:
 
+    --listtunnel|-l DEPRECETAD
+    --createtunnel|-c DEPRECETAD
+    --listvnimap|-v DEPRECETAD
+    --createvnimap|-m DEPRECETAD
+
+    detect:
+        find and print external IP which should be used to access the host
+
+    tunnel:
+        --create <string name> --remoteip <IP address> --vlan <VLAN tag> --vni <value>  
+                                  create VXLAN tunnel
+        --delete <string name>	  delete tunnel
+        --list		              list of tunnels
+        	  
+    p2p:
+        -c <iface name> <swarm hash> <swarm key> <key ttl> <local IP> <port range>  
+                                           create p2p instance
+        -d <swarm hash>                    delete p2p instance
+        -u <swarm hash> <new key> <ttl>    update p2p instance encryption key
+        -l                                 list of p2p instances
+        -p <swarm hash>	                   list of p2p swarm participants
+        -v	                               print p2p version
+
 Examples:
+
+    subutai management_network detect
+    subutai management_network tunnel --create vxlan1, 10.220.22.2, 100, 12345
+    subutai management_network p2p -c p2p-net1 swarm-12345678-abcd-1234-efgh-123456789012 0123456789qwertyu0123456789zxcvbn 1476870551 10.220.22.1 0-65535 
 
 Description:
 
