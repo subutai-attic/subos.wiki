@@ -28,4 +28,6 @@
    [tunnel](https://github.com/subutai-io/subos/wiki/Tunnel)		
    unregister		
    [update](https://github.com/subutai-io/subos/wiki/Update)
-</details>		
+</details>
+
+[FAQ](https://github.com/subutai-io/subos/wiki/FAQ)		
