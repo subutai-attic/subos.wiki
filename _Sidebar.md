@@ -29,4 +29,4 @@
    unregister		
    [update](https://github.com/subutai-io/subos/wiki/Update)
 </details>
-[**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)		
+[## FAQ](https://github.com/subutai-io/subos/wiki/FAQ)		
