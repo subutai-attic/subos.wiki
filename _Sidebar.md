@@ -1,5 +1,5 @@
 <details>
-  <summary>Subutai CLI</summary>
+  <summary>**Subutai CLI**</summary>
    [attach](https://github.com/subutai-io/subos/wiki/Attach)		
    [backup](https://github.com/subutai-io/subos/wiki/Backup)		
    [batch](https://github.com/subutai-io/subos/wiki/Batch)		
@@ -29,4 +29,4 @@
    unregister		
    [update](https://github.com/subutai-io/subos/wiki/Update)
 </details>
-[## FAQ](https://github.com/subutai-io/subos/wiki/FAQ)		
+[**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)		
