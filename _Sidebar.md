@@ -1,5 +1,5 @@
 Subutai CLI
-* attach		
+* [attach](https://github.com/subutai-io/subos/wiki/Attach)		
 * backup		
 * batch		
 * clone		
