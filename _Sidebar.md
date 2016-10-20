@@ -20,19 +20,16 @@
    [hostname](https://github.com/subutai-io/subos/wiki/Hostname)		
    [list](https://github.com/subutai-io/subos/wiki/List)		
    [management_network](https://github.com/subutai-io/subos/wiki/Management_network)	
-   [metrics](https://github.com/subutai-io/subos/wiki/Metrics)		
-   network		
+   [metrics](https://github.com/subutai-io/subos/wiki/Metrics)				
    [promote](https://github.com/subutai-io/subos/wiki/Promote)		
    [proxy](https://github.com/subutai-io/subos/wiki/Proxy)		
-   [quota](https://github.com/subutai-io/subos/wiki/Quota)		
-   register		
+   [quota](https://github.com/subutai-io/subos/wiki/Quota)				
    [rename](https://github.com/subutai-io/subos/wiki/Rename)		
    [restore](https://github.com/subutai-io/subos/wiki/Restore)		
    stats		
    [start](https://github.com/subutai-io/subos/wiki/Start)		
    [stop](https://github.com/subutai-io/subos/wiki/Stop)		
-   [tunnel](https://github.com/subutai-io/subos/wiki/Tunnel)		
-   unregister		
+   [tunnel](https://github.com/subutai-io/subos/wiki/Tunnel)			
    [update](https://github.com/subutai-io/subos/wiki/Update)
 </details>
 
