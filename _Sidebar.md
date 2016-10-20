@@ -1,11 +1,5 @@
- <details>
-      <summary>Your header here! (Click to expand)</summary>
-      Your content here...</br>
-      (markup only where supported)</br>
-      more content here...</br>
-    </details>
-
-Subutai CLI
+<details>
+      <summary>Subutai CLI</summary>
 * [attach](https://github.com/subutai-io/subos/wiki/Attach)		
 * [backup](https://github.com/subutai-io/subos/wiki/Backup)		
 * [batch](https://github.com/subutai-io/subos/wiki/Batch)		
@@ -33,4 +27,5 @@ Subutai CLI
 * [stop](https://github.com/subutai-io/subos/wiki/Stop)		
 * [tunnel](https://github.com/subutai-io/subos/wiki/Tunnel)		
 * unregister		
-* [update](https://github.com/subutai-io/subos/wiki/Update)		
+* [update](https://github.com/subutai-io/subos/wiki/Update)
+</details>		
