@@ -5,7 +5,7 @@
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
 
 <details> 
- <summary>**CLI**</summary>
+ <summary>[**CLI**](https://github.com/subutai-io/subos/wiki/CLI)</summary>
    [attach](https://github.com/subutai-io/subos/wiki/Attach)		
    [backup](https://github.com/subutai-io/subos/wiki/Backup)		
    [batch](https://github.com/subutai-io/subos/wiki/Batch)		
