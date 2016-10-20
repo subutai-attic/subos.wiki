@@ -1,5 +1,11 @@
 [**Components**](https://github.com/subutai-io/subos/wiki/Components)
-<details> <summary>**Subutai CLI**</summary>
+
+[**How it works**](https://github.com/subutai-io/subos/wiki/How-it-works)
+
+[**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
+
+<details> 
+ <summary>**CLI**</summary>
    [attach](https://github.com/subutai-io/subos/wiki/Attach)		
    [backup](https://github.com/subutai-io/subos/wiki/Backup)		
    [batch](https://github.com/subutai-io/subos/wiki/Batch)		
@@ -29,4 +35,5 @@
    unregister		
    [update](https://github.com/subutai-io/subos/wiki/Update)
 </details>
+
 [**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)		
