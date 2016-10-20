@@ -1,6 +1,5 @@
 [**Components**](https://github.com/subutai-io/subos/wiki/Components)
-<details>
-  <summary>**Subutai CLI**</summary>
+<details> <summary>**Subutai CLI**</summary>
    [attach](https://github.com/subutai-io/subos/wiki/Attach)		
    [backup](https://github.com/subutai-io/subos/wiki/Backup)		
    [batch](https://github.com/subutai-io/subos/wiki/Batch)		
