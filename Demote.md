@@ -3,8 +3,8 @@
 
 Options:
 
-    -i "<IPv4>/<mask>"	   IP address
-    -v <string id>	       VLAN tag
+    --ipaddr, -i "<IPv4>/<mask>"	   IP address
+    --vlan, -v <string id>	           VLAN tag
 
 Examples:
 
