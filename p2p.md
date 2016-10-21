@@ -1,0 +1,22 @@
+#### P2P
+
+`subutai p2p <options> [arguments]` - P2P network operations
+
+Options:
+
+    --create, -c		create p2p instance (interfaceName hash key ttl localPeepIPAddr portRange)
+    --delete, -d		delete p2p instance by swarm hash
+    --update, -u		update p2p instance encryption key (hash newkey ttl)
+    --list, -l		    list of p2p instances
+    --peers, -p		    list of p2p swarm participants by hash
+    --version, -v	    print p2p version
+
+Example:
+
+    subutai management_network p2p -c p2p-net1 swarm-12345678-abcd-1234-efgh-123456789012 0123456789qwertyu0123456789zxcvbn 1476870551 10.220.22.1 0-65535
+
+Descriptions:
+
+Subutai p2p command purpose is to control and configure peer-to-peer network structure called swarm which includes all hosts with same swarm hash and secret key. P2P is a base layer for Subutai environment networking: all containers in same environment connected to each other via VXLAN tunnels and have accessible the same way as they were in one LAN, doesn't matter where physically they are located.
+
+!!! link to P2P documentation !!!
