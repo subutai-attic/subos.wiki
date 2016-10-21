@@ -20,7 +20,6 @@
    [info](https://github.com/subutai-io/subos/wiki/Info)	
    [import](https://github.com/subutai-io/subos/wiki/Import)	
    [list](https://github.com/subutai-io/subos/wiki/List)		
-   management_network	
    [metrics](https://github.com/subutai-io/subos/wiki/Metrics)	
    [p2p](https://github.com/subutai-io/subos/wiki/P2p)			
    [promote](https://github.com/subutai-io/subos/wiki/Promote)		
@@ -31,7 +30,7 @@
    [start](https://github.com/subutai-io/subos/wiki/Start)		
    [stop](https://github.com/subutai-io/subos/wiki/Stop)		
    [tunnel](https://github.com/subutai-io/subos/wiki/Tunnel)			
-   [update](https://github.com/subutai-io/subos/wiki/Update)
+   [update](https://github.com/subutai-io/subos/wiki/Update)  
    [vxlan](https://github.com/subutai-io/subos/wiki/Vxlan)
 </details>
 
