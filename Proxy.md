@@ -4,18 +4,18 @@
 Options:
 
     Add:
-    --domain|-d <string domain>	    add domain to VLAN
-    --host|-h <string IP>	        add host to domain on VLAN
-    --policy|-p <string policy>	    set load balance policy (rr|lb|hash)
-    --file|-f <path to .pem file>	pem certificate file
+    --domain, -d <string domain>	    add domain to VLAN
+    --host, -h <string IP>	            add host to domain on VLAN
+    --policy, -p <string policy>	    set load balance policy (rr|lb|hash)
+    --file, -f <path to .pem file>	    pem certificate file
    
     Del:
-    --domain|-d			    delete domain from VLAN
-    --host|-h <string IP>	delete host from domain on VLAN
+    --domain, -d			    delete domain from VLAN
+    --host, -h <string IP>	    delete host from domain on VLAN
 
     Check:
-    --domain|-d			    check domain on VLAN
-    --host|-h <string IP>	check hosts in domain on vlan
+    --domain, -d			    check domain on VLAN
+    --host, -h <string IP>	    check hosts in domain on vlan
 
 Examples:
 
