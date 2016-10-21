@@ -3,8 +3,8 @@
 
 Options:
 
-    -v <string version>	    template version
-    -s <string size>	template preferred size ("tiny", "small", "medium", "large", "huge")
+    --version, -v <string version>	    template version
+    --size, -s <string size>	        template preferred size ("tiny", "small", "medium", "large", "huge")
 
 Examples:
 
