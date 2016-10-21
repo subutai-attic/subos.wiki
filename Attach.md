@@ -3,9 +3,9 @@
 
 Options:
 
-    -c	attach with clear environment 
-    -x	use x86 personality
-    -r	connect as regular user
+    --clear, -c	    attach with clear environment 
+    --x86, -x	    use x86 personality
+    --regular, -r	connect as regular user
 
 Example: 
 
