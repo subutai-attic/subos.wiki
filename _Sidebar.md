@@ -15,9 +15,9 @@
    [daemon](https://github.com/subutai-io/subos/wiki/Daemon)		
    [demote](https://github.com/subutai-io/subos/wiki/Demote)		
    [destroy](https://github.com/subutai-io/subos/wiki/Destroy)		
-   [export](https://github.com/subutai-io/subos/wiki/Export)		
-   [import](https://github.com/subutai-io/subos/wiki/Import)		
-   [hostname](https://github.com/subutai-io/subos/wiki/Hostname)		
+   [export](https://github.com/subutai-io/subos/wiki/Export)				
+   [hostname](https://github.com/subutai-io/subos/wiki/Hostname)	
+   [import](https://github.com/subutai-io/subos/wiki/Import)	
    [list](https://github.com/subutai-io/subos/wiki/List)		
    management_network	
    [metrics](https://github.com/subutai-io/subos/wiki/Metrics)	
