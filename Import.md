@@ -20,6 +20,4 @@ Also, import binding is responsible for security matters of underlying operation
 Template version may be specified as option `-v` to import command. By default import retrieves latest available template from repository.  
 Repository supports public, shared and private type of files. Import without specifying repository secure token has access only to public templates.  
 
-`subutai import management` is a special operation which differs from import of another templates. Besides usual template deployment, "import management" demotes template, starts container, transforms host network, forwards few host ports, etc.
-
-!!! Link to doc with detailed import explanation !!!   
+`subutai import management` is a special operation which differs from import of another templates. Besides usual template deployment, "import management" demotes template, starts container, transforms host network, forwards few host ports, etc.  
