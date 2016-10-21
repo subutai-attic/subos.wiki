@@ -5,4 +5,4 @@ Description:
 
 Daemon command starts Subutai agent process which intends to establish connection with SS Management server.
 
-!!! Link to page with Agent documentation !!!
+[Subutai Agent workflow](https://github.com/subutai-io/subos/wiki/Subutai-Agent-workflow)
