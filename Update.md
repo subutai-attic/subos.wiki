@@ -3,7 +3,7 @@
 
 Options:
 
-    -c check if update is available but do not install 
+    --check, -c check if update is available but do not install 
 
 Examples:
 
