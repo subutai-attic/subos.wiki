@@ -3,11 +3,11 @@
 
 Options:
 
-    -c	containers only
-    -t	templates only
-    -i	detailed container info
-    -a	with ancestors
-    -p	with parent
+    --container, -c	  containers only
+    --template, -t	  templates only
+    --info, -i	      detailed container info
+    --ancestor, -a	  with ancestors
+    --parent, -p	  with parent
 
 Examples:
 
