@@ -11,7 +11,7 @@
    [batch](https://github.com/subutai-io/subos/wiki/Batch)		
    [clone](https://github.com/subutai-io/subos/wiki/Clone)		
    [cleanup](https://github.com/subutai-io/subos/wiki/Cleanup)		
-   config		
+   [config](https://github.com/subutai-io/subos/wiki/Config)	
    [daemon](https://github.com/subutai-io/subos/wiki/Daemon)		
    [demote](https://github.com/subutai-io/subos/wiki/Demote)		
    [destroy](https://github.com/subutai-io/subos/wiki/Destroy)		
@@ -19,18 +19,20 @@
    [import](https://github.com/subutai-io/subos/wiki/Import)		
    [hostname](https://github.com/subutai-io/subos/wiki/Hostname)		
    [list](https://github.com/subutai-io/subos/wiki/List)		
-   [management_network](https://github.com/subutai-io/subos/wiki/Management_network)	
-   [metrics](https://github.com/subutai-io/subos/wiki/Metrics)				
+   management_network	
+   [metrics](https://github.com/subutai-io/subos/wiki/Metrics)	
+   [p2p](https://github.com/subutai-io/subos/wiki/P2p)			
    [promote](https://github.com/subutai-io/subos/wiki/Promote)		
    [proxy](https://github.com/subutai-io/subos/wiki/Proxy)		
    [quota](https://github.com/subutai-io/subos/wiki/Quota)				
    [rename](https://github.com/subutai-io/subos/wiki/Rename)		
    [restore](https://github.com/subutai-io/subos/wiki/Restore)		
-   stats		
+   info		
    [start](https://github.com/subutai-io/subos/wiki/Start)		
    [stop](https://github.com/subutai-io/subos/wiki/Stop)		
    [tunnel](https://github.com/subutai-io/subos/wiki/Tunnel)			
    [update](https://github.com/subutai-io/subos/wiki/Update)
+   [vxlan](https://github.com/subutai-io/subos/wiki/Vxlan)
 </details>
 
 [**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)		
