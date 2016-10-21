@@ -3,7 +3,7 @@
 
 Options:
 
-    -t <percent> alert threshold value
+    --threshold, -t <percent> alert threshold value
 
 Examples:
 
