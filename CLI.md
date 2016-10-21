@@ -12,7 +12,7 @@
 *      [hostname](https://github.com/subutai-io/subos/wiki/Hostname) update for container or host
 *      [list](https://github.com/subutai-io/subos/wiki/List) Subutai instances
 *      [metrics](https://github.com/subutai-io/subos/wiki/Metrics) of Subutai containers and hosts
-*      [p2p]((https://github.com/subutai-io/subos/wiki/P2p) configuration and control
+*      [p2p](https://github.com/subutai-io/subos/wiki/P2p) configuration and control
 *      [promote](https://github.com/subutai-io/subos/wiki/Promote) Subutai container
 *      [proxy](https://github.com/subutai-io/subos/wiki/Proxy) control and configuration
 *      [quota](https://github.com/subutai-io/subos/wiki/Quota) management for Subutai container
