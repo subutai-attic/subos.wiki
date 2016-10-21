@@ -18,7 +18,7 @@
    [demote](https://github.com/subutai-io/subos/wiki/Demote)		
    [destroy](https://github.com/subutai-io/subos/wiki/Destroy)		
    [export](https://github.com/subutai-io/subos/wiki/Export)				
-   [hostname](https://github.com/subutai-io/subos/wiki/Hostname)
+   [hostname](https://github.com/subutai-io/subos/wiki/Hostname)   
    [info](https://github.com/subutai-io/subos/wiki/Info)	
    [import](https://github.com/subutai-io/subos/wiki/Import)	
    [list](https://github.com/subutai-io/subos/wiki/List)		
