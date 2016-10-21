@@ -4,9 +4,9 @@
 
 Options:
 
-    --operation|-o <add|del>	operation
-    --key|-k <string key>	configuration key
-    --value|-v <string value>	configuration value
+    --operation, -o <add|del>	operation
+    --key, -k <string key>	configuration key
+    --value, -v <string value>	configuration value
 
 Example:
 
