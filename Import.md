@@ -3,9 +3,9 @@
 
 Options:
 
-    --torrent	         use BitTorrent for downloading (experimental)
-    -v <string version>	 template version
-    -t <string token>	 token to access private templates in global repository
+    --torrent	                     use BitTorrent for downloading (experimental)
+    --version, -v <string version>	 template version
+    --token, -t <string token>	     token to access private templates in global repository
 
 Examples:
 
