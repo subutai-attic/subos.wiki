@@ -3,9 +3,9 @@
 
 Options:  
 
-    -i "<IPv4>/<mask> <vlan tag>"	            set container IP address and VLAN
-    -e <string id>	                            set environment id for container    
-    -t <string token>	                        token to verify with MH  
+    --ipaddr, -i "<IPv4>/<mask> <vlan tag>"	            set container IP address and VLAN
+    --env, -e <string id>	                            set environment id for container    
+    --token, -t <string token>	                        token to verify with MH  
 
 Examples:
   
