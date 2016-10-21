@@ -3,8 +3,8 @@
 
 Options:
 
-    --full	make full backup  
-    --stop	stop container at the time of backup
+    --full, -f	make full backup  
+    --stop, -s	stop container at the time of backup
 
 Example:
 
