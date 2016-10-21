@@ -2,6 +2,8 @@
 
 [**How it works**](https://github.com/subutai-io/subos/wiki/How-it-works)
 
+[**Subutai Agent workflow**](https://github.com/subutai-io/subos/wiki/Subutai-Agent-workflow)
+
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
 
 <details> 
