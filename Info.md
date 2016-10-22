@@ -1,6 +1,6 @@
 #### Info
 
-`subutai info <options> <hostname>` - information about host system
+`subutai info <options> <hostname>` - get information about host system
 
 Options:
 
@@ -14,4 +14,4 @@ Example:
 
 Description:
 
-Info command purposed to display common system information, such as external IP address to access host, containers quota, host CPU model, RAM size, etc. Mainly used for internal SS needs. 
+The info command's purposed is to display common system information, such as external IP address to access the container host, quotas, its CPU model, RAM size, etc. It's mainly used for internal SS needs. 
