@@ -1,5 +1,5 @@
 #### Hostname
-`hostname <old name> <new name>` - Set hostname of container or host
+`hostname <old name> <new name>` - Sets the hostname of a container
 
 Example:
 
@@ -7,4 +7,4 @@ Example:
 
 Description:
 
-Hostname command changes container or host configs to apply new name for host. Used for internal SS purposes.
+Hostname command changes container and host configs to apply a new name for the container. Used for internal SS purposes.
