@@ -1,5 +1,5 @@
 #### List
-`list [options]` - list Subutai instances
+`list [options]` - lists Subutai instances
 
 Options:
 
@@ -16,4 +16,4 @@ Examples:
 
 Description:
 
-List command shows Subutai instances with different information, such as IP address, parent template, etc.
+The list command shows a listing of Subutai instances with information such as IP address, parent template, etc.
