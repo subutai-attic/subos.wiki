@@ -1,4 +1,4 @@
-The SubOS networking configuration is a key component of Subutai Social. It allows containers on peers around the world to connect, seeming like they're located on the same LAN.
+The SubOS networking configuration is a key component of Subutai Social. It allows containers on peers around the world to connect, and seem as though they're located on the same LAN.
 
 Many different components combined together to make this system work.
 
@@ -21,16 +21,16 @@ If the system cannot use the Bridged interface, fails to get an address from the
 The resource host constantly checks network availability and changes network configuration to work with best options available at that moment. It allows us to migrate the RH between networks when users roam and automatically restoring normal operations. This is important if you create a peer on a laptop for example.
 
 ###Resource Host Networks
-Resource host network organized in the following way:
+Resource Host networks are organized in the following way:
 
- - **wan** - network interface used for primary access to the LAN, Internet and other peers and RHs. All traffic from the Resource host or container goes through this interface. 
- - **mng-net** - network interface used for isolated management traffic between Resource hosts, Management server and all participant withing single peer.
- - **nat** - network interface used for providing internet access to containers using NAT technology. 
+ - **wan** - The network interface used for primary access to the LAN, Internet and other peers and RHs. All traffic from the RH or container goes through this interface. 
+ - **mng-net** - The network interface used for isolated management traffic between Resource Hosts, and the management server in the same peer. 
+ - **nat** - The network interface used for providing internet access to containers via NAT. (AOK: what is this for exactly?) 
 
 ##Open vSwitch
-Open vSwitch on each Resource host is a core of the network. It's allow us to split network into separate virtual bridges with own uplinks and ports.
+Open vSwitch (OVS) is installed on each Resource Host. It allows us to split the network into separate virtual bridges with its own uplinks and ports.
 
-Fresh installed peer without any environment has following configuration:
+A fresh newly installed peer without any environment on it yet has following OVS configuration:
 ```
 Bridge wan
     Port mng-net
@@ -54,46 +54,45 @@ Bridge lxc-br
 ##VLAN
 VLAN isolation used in Subutai to prevent accessing containers between independent environments. 
 
- - One VLAN is used for Management traffic; 
- - Other VLANs can be used for isolating environments;
- - Untagged traffic used for accessing Internet. Additional it used for *offline* containers without environments.
+ - One VLAN is used for management traffic; 
+ - Other VLANs are used to isolate environments from one another;
+ - Untagged traffic is used for accessing Internet. Additionally it is used for *offline* containers **NOT** belonging to any environment.
 
-Containers located in a single VLAN called an environment. No communication between different environment allowed. If environment located on different Resource hosts they will be connected using VXLAN tunneling. 
+Containers located in a single VLAN represent an environment. Communication between different environments are **NOT** allowed to implement isolation. If an environment is located across different Resource Hosts they are connected using VXLAN tunneling. 
 
 ##Management Traffic
-Management network isolated in special VLAN. By default it's configured for using VLAN tag `2`. User can change it on all Resource hosts using dedicated configuration file: `/var/lib/apps/subutai/current/vlan`.
+Traffic for communicating with the Management Host (MH) is isolated in special VLAN. By default it's configured to use VLAN tag `2`. The default tag value can be overridden on all peer Resource Hosts in the VLAN configuration file: `/var/lib/apps/subutai/current/vlan`.
 
-Subutai Agent is using this VLAN for communication with the Management server.
+The Subutai Agent uses this management VLAN to communicate with the management server running on a MH container in one of the Resource Hosts of the peer.
 
 ##VXLAN
-We are using VXLAN tunneling for connecting containers in environment located on different Resource hosts.  
-VXLAN tunnel ogranized by Open vSwitch and allows to connect containers in virtual switch like in LAN.
+VXLAN tunneling is used to connect containers in environments located on different Resource Hosts.  VXLAN tunnels are managed by Open vSwitch connecting containers over a virtual switch: like a physical switch in a physical LAN.
 
 ##P2P
-P2P network is abstraction level that allows to interact with Resource hosts assuming that all of them connected to the same LAN. 
+The P2P network is abstraction level (AOK: this does not make sense - please clarify) that allows to interact with Resource Hosts assuming that all of them connected to the same LAN. 
 
-All problem related to NAT traversing, connecting remote peers without public IP is solved by this component. 
+All NAT traversals, to connect NAT'd remote peers (without public IPs) is solved by this component. 
 
-P2P traffic is always encrypted, keys changing implemented by independent system. Environments isolated by using different swarms with different keys for encryption.
+P2P traffic is always encrypted using symmetric keys which change periodically: key changes are handled independently by another system. Traffic encryption is another network isolation mechanism. 
 
-If you need connect environment on several remote peers, Subutai will create single P2P swarm on each Resource host. Each Resource host will get new IP-address, that will be used for tunneling traffic between Resource hosts. 
+If environments need to be connected across several remote peers, Subutai will create single P2P swarm on each Resource host. (AOK: this last sentence <-- is not very clear to me - I'm not getting how you are associating P2P with this - not making sense) Each Resource Host will get a new IP-address, to be used for tunneling traffic between Resource Hosts. 
 
-##Containers Network
-When containers interacting with each other, they know nothing about location of other container. Inside container all traffic goes like in LAN. Tunneling with VXLAN and P2P is lower level of implementation.  
+##Container Networking
+When containers interact with each other, they know nothing about their location. Inside an environment container to container traffic appears just like simple LAN traffic. Tunneling with VXLAN and P2P are lower level aspects of the implementation that containers in environments never see.  
 
-Each container have only one network interface, connected to the port with environment VLAN in virtual switch. 
+Each container has only one network interface, which is connected to OVS port using the environment's VLAN id. 
 
-All containers in environment have static IP-address defined by the Management server. 
+All containers in an environment have unique static IP-addresses defined and managed by the Management Server. 
 
-If container created locally, not in environment, it will receive IP-address from DHCP server configured in each Resource host. This container will get access to internet over NAT. This container can be later reconfigured to using defined VLAN. 
+If a locally created container is not associated with an environment, it will receive an IP-address from the DHCP server configured in each Resource Host. This container will get access to the Internet over the NAT. This container can later be reconfigured to participate in a defined VLAN. 
  
-Network configuration of container implemented using LXC build in start/stop scripts. On starting containers system checks if virtual switch for this container configured and VLAN exists and connects container's port to the particular virtual switch.
+The network configuration of containers are setup during the LXC build in the start/stop scripts. When starting containers the system checks if a virtual switch is configured for this container and if a VLAN is assigned to it. It then connects the container's port to the correct port on the virtual switch for the environment. (AOK: please check meaning is preserved in last sentence - I made many changes)
 
 ##SSH To Container
-User can get direct SSH access to any of his containers. This function implemented using following stack of systems: 
+Environment owner can directly access containers via SSH. This functionality is implemented using the following events across systems: 
 
- - User creates the same P2P connection (as created for environment) on his computer;
- - Each Resource host forwarding traffic only from p2p interface to the each container based on special port;
- - SSH-server inside container processing this request
+ - Owners can join the environment network through a P2P connection on any host running the p2p daemon;
+ - Each Resource Host forwards traffic only from the p2p interface to the each container based on a special port; (AOK: please provide more detail to clarify - this is hard to understand)
+ - The SSH-server inside the container handles this SSH connection.
 
-This is commonly used by Subuai Tray Application to be simple for user. User just need to choose which container he wants to reach by SSH and click on it in Tray. 
+This is commonly used by the Subutai Tray Application for convenient SSH access. It can be installed on any desktop OS to make connecting uber easy. Users just choose which container he they want to SSH into via a pulldown on the system tray. It handles the p2p join into the environment and launches a terminal shell with the proper SSH command. 
