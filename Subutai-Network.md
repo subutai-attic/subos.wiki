@@ -52,7 +52,7 @@ Bridge lxc-br
 ```
 
 ##VLAN
-VLAN isolation used in Subutai to prevent accessing containers between independent environments. 
+VLAN is used as a network isolation mechanism in Subutai's SubOS to prevent containers across independent environments from interacting with each other. 
 
  - One VLAN is used for management traffic; 
  - Other VLANs are used to isolate environments from one another;
