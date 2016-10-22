@@ -1,5 +1,5 @@
 #### Demote
-`demote [options] <template>` - demote Subutai template
+`demote [options] <template>` - demote a Subutai template
 
 Options:
 
@@ -13,5 +13,8 @@ Examples:
 
 Description:
 
-Subutai template is a container with several specific differences, such as read-only filesystem, standard configuration file, absent network component, etc. Obviously, template can not be started and run without "converting" it to regular container - this is exact "demote" command purpose.  
+A Subutai template is a "locked down" container only to be used for cloning purposes. It cannot be started, and its file system cannot be modified: it's read-only. Normal operational containers are promoted into templates, but sometimes you might want to demote them back to regular containers. This is what the demote sub command does: it reverts a template without children back into a normal container.
+
 Demoted container will use NAT network interface and dynamic IP address if opposite options are not specified.
+
+(AOK: have no clue why it does this, and why this explanation above is needed - can you clarify?)
