@@ -1,5 +1,5 @@
 #### Hostname
-`hostname <old name> <new name>` - Sets the hostname of a container
+`hostname <old name> <new name>` - sets the hostname of a container
 
 Example:
 
