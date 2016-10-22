@@ -14,10 +14,10 @@ Examples:
 
 Description:
 
-Clone command creates new `<container>` from Subutai `<template>`. If template is not deployed in system, Subutai first try to import it and if import succeed, then creates clone. By default, clone will have NAT-ed network interface with IP address received from Subutai DHCP server, but this behavior can be changed with command options described below.
+The clone command creates new `<container>` from a Subutai `<template>`. If the specified template argument is not deployed in system, Subutai first tries to import it, and if import succeeds, it then continues to clone from the imported template image. By default, clone will use the NAT-ed network interface with IP address received from the Subutai DHCP server, but this behavior can be changed with command options described below.
   
 If `-i` option is defined, separate bridge interface will be created in specified VLAN and new container will receive static IP address.  
-Option `-e` writes identity string inside new container to match it with certain environment.  
-Option `-t` is intended to check origin of new container creation request during environment build.
+Option `-e` writes the identity string (AOK: what is this identity string exactly?) inside new container to match it with certain environment.
+Option `-t` is intended to check the origin of new container creation request during environment build. (AOK: totally missed what this is for)
 
-Available clone options are useless for manual usage without confidence in their purpose. Use default clone format without additional options to create new Subutai container. 
+The clone options are not intended for manual use: unless you're confident about what you're doing. Use default clone format without additional options to create Subutai containers. 
