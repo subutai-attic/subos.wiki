@@ -1,24 +1,24 @@
-Network is a one of the key component in Subutai Social. It allow to connect containers and peers around the world like they are located in the same LAN.
+The SubOS networking configuration is a key component of Subutai Social. It allows containers on peers around the world to connect, seeming like they're located on the same LAN.
 
-Many different components combined together allow to make this system solid.
+Many different components combined together to make this system work.
 
 ##Resource Host Network
-Each Resource host (physical or virtual) should have a direct connection to the network. It should be connected to Internet for communicating with remote peers. 
+Each physical or virtual Resource Host (RH) should have a direct connection to the network. It should be connected to Internet to communicate with remote peers. 
 
-For normal operation of the Resource host, network should have a DHCP server installed. The Resource host will use it for getting IP-addresses, gateways and DNS-servers. 
+RHs require a DHCP service on the network. The RH will use it to acquire an IP-Address, the gateway, and DNS-servers. 
 
-###VirtualBox Network  
-Most of user's Resource hosts will be installed as a VirtualBox virtual machines. Installers that helping with installation will create the virtual machine with a following network configuration:
+###VirtualBox Network
+Resource Hosts can be physical or virtual machines on any kind of hypervisor. We created an easy to use installer for all operating systems which defaults to using VirtualBox. These installers will create the virtual machine with a following network configuration:
 
 ![VirtualBox Resource host](https://cloud.githubusercontent.com/assets/8612618/19616841/52bba900-9840-11e6-8685-9eddd01a06be.png)
 
- - the Bridged interface is main port for getting RH connected to the LAN and Internet. 
- - NAT and Host-only adapters are reserved to start working in case if Bridged interface can't be used for normal operation. 
+ - the Bridged interface is the main port for getting the RH connected to the LAN and the Internet. 
+ - NAT and Host-only adapters are reserved to start working in case the Bridged interface can't be used for normal operation. 
 
 ###Roaming
-If the system cannot use the Bridged interface, failed to get a address from DHCP-server or have some other problems, it will automatically reconfigure network to start working over the VirtualBox NAT network as a reserve.  
+If the system cannot use the Bridged interface, fails to get an address from the DHCP-server or has some other problem, it will automatically reconfigure the network to start working over the VirtualBox NAT network as a reserve.  
 
-The resource host constantly checks network availability and changes network configuration to work with best options at that moment. It allows us to migrate the Resource Host between networks with automatic restoring normal operation.  
+The resource host constantly checks network availability and changes network configuration to work with best options available at that moment. It allows us to migrate the RH between networks when users roam and automatically restoring normal operations. This is important if you create a peer on a laptop for example.
 
 ###Resource Host Networks
 Resource host network organized in the following way:
