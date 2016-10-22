@@ -20,4 +20,4 @@ All deltas are compressed to archives in `/mnt/backups/` directory (container_da
 
 A changelog file can be found next to backups archive (container_datetime_changelog.txt or container_datetime_Full_changelog.txt) which contains a list of changes made between two backups.
 
-(AOK: we should at least link to the backup and file systems guides/specs in other wikis here)
+(AOK: we should at least link to the backup and file systems guides/specs in other wikis here: https://confluence.critical-factor.com/display/~mbediev/Container+backup+feature)
