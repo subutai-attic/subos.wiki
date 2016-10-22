@@ -1,5 +1,5 @@
 #### Destroy
-`destroy <instance>` - destroy Subutai container or template
+`destroy <instance>` - destroys a Subutai container or template
 
 Example:
 
@@ -7,5 +7,5 @@ Example:
 
 Description:
 
-Simply destroys everything related to certain Subutai instance (container or template): data, network, configs, etc.  
-Destroy command always run each step in "force" mode to provide reliable deletion result; even if some instance components were already removed, destroy command will perform all operations again ignoring possible underlying errors.   
+Simply removes every resource associated with a Subutai container or template: data, network, configs, etc.  
+The destroy command always run each step in "force" mode to provide reliable deletion results; even if some instance components were already removed, the destroy command will continue to perform all operations once again while ignoring possible underlying errors: i.e. missing configuration files.   
