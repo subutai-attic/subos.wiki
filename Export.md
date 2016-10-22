@@ -1,5 +1,5 @@
 #### Export
-`export [options] <container>` - export Subutai container
+`export [options] <container>` - exports a Subutai container
 
 Options:
 
@@ -13,6 +13,8 @@ Examples:
 
 Description:
 
-Export prepares template archive located at `/mnt/lib/lxc/tmpdir/` path which can be moved to another Subutai peer and deployed as ready-to-use template or uploaded to Subutai template global repository to make it widely available.  
-Export consist of two steps: container promotion to template (see "promote" command) and template packing to archive.  
-Options which possibly may be passed to export operation, intends to write custom config values to template metadata to provide additional information about template: preferred size will be used by SS Management to build environment from this template, version may be specified in import command to use certain version of template.
+The export sub command prepares an archive from a template in the `/mnt/lib/lxc/tmpdir/` path. This archive can be moved to another Subutai peer and deployed as ready-to-use template or uploaded to Subutai's global template repository to make it widely available for others to use (see the publish command).
+
+Export consist of two steps if the target is a container: container promotion to template (see "promote" command) and packing the template into the archive. If already a template just the packing of the archive takes place.
+
+Configuration values for template metadata parameters can be overridden on export, like the recommended container size when the template is cloned using -s option. The template's version can also specified on export so the import command can use it to request specific versions. 
