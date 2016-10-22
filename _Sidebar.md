@@ -1,7 +1,5 @@
 [**Components**](https://github.com/subutai-io/subos/wiki/Components)
 
-[**How it works**](https://github.com/subutai-io/subos/wiki/How-it-works)
-
 [**Subutai Containers**](https://github.com/subutai-io/subos/wiki/Subutai-Containers)
 
 [**Subutai Agent workflow**](https://github.com/subutai-io/subos/wiki/Subutai-Agent-workflow)
