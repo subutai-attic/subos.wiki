@@ -22,7 +22,7 @@ Subutai container uses Btrfs copy-on-write filesystem as backend because of such
 
      
 #### Network
-Subutai Network is a big topic and it deserves a separate [page](https://github.com/subutai-io/subos/wiki/Subutai_Network)
+Subutai Network is a big topic and it deserves a separate [page](https://github.com/subutai-io/subos/wiki/Subutai-Network)
 
 #### Templates  
 Template is one of the basic element of Subutai architecture around which other functions are built. Name "template" clearly enough describes the role of this element - any product, doesn't matter how complex it is, may be presented as Subutai template file which can be quickly distributed and deployed within minutes on any Subutai host all over the Earth.  
