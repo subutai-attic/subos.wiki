@@ -1,5 +1,5 @@
 #### Start
-`start <container>` - start Subutai container
+`start <container>` - start a Subutai container
 
 Example:
 
@@ -7,4 +7,4 @@ Example:
 
 Description:
 
-Starts Subutai container and checks if container state changed to "running" or "starting". If state is not changing for 60 seconds, then "start" operation considered as failed.
+Starts a Subutai container and checks if container state changed to "running" or "starting". If state is not changing for 60 seconds, then the "start" operation is considered to have failed.
