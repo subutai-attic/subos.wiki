@@ -1,5 +1,5 @@
 #### Quota
-`quota [options] <container> <resource> -s <quota>` - set resource quotas for Subutai container
+`quota [options] <container> <resource> -s <quota>` - sets resource quotas for Subutai containers
 
 Options:
 
@@ -20,6 +20,7 @@ Quota command controls container's quotas and thresholds. Available resources:
 - network, Kbps
 - rootfs/home/var/opt, Gb  
 
-Threshold is a number of percents for each resource which triggers alert mechanism when being exceeded.  
-Clone operation, sets no quotas and thresholds for new containers; it should be additionally configured with quota command.
+The threshold value represents a percentage for each resource. Once resource consumption exceeds this threshold it triggers an alert.
+
+The clone operation, sets no quotas and thresholds for new containers; quotas need to be configured with quota command after a clone operation.
    
