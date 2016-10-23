@@ -25,7 +25,7 @@ Resource Host networks are organized in the following way:
 
  - **wan** - The network interface used for primary access to the LAN, Internet and other peers and RHs. All traffic from the RH or container goes through this interface. 
  - **mng-net** - The network interface used for isolated management traffic between Resource Hosts, and the management server in the same peer. 
- - **nat** - The network interface used for providing internet access to containers via NAT. (AOK: what is this for exactly?) 
+ - **nat** - The network interface used for providing internet access via NAT to offline containers, which are not connected to any environment.
 
 ##Open vSwitch
 Open vSwitch (OVS) is installed on each Resource Host. It allows us to split the network into separate virtual bridges with its own uplinks and ports.
@@ -69,13 +69,13 @@ The Subutai Agent uses this management VLAN to communicate with the management s
 VXLAN tunneling is used to connect containers in environments located on different Resource Hosts.  VXLAN tunnels are managed by Open vSwitch connecting containers over a virtual switch: like a physical switch in a physical LAN.
 
 ##P2P
-The P2P network is abstraction level (AOK: this does not make sense - please clarify) that allows to interact with Resource Hosts assuming that all of them connected to the same LAN. 
+The P2P network is another tunneling level that allows Resource Hosts to interact with each other assuming that all of them connected to the same LAN.
 
 All NAT traversals, to connect NAT'd remote peers (without public IPs) is solved by this component. 
 
 P2P traffic is always encrypted using symmetric keys which change periodically: key changes are handled independently by another system. Traffic encryption is another network isolation mechanism. 
 
-If environments need to be connected across several remote peers, Subutai will create single P2P swarm on each Resource host. (AOK: this last sentence <-- is not very clear to me - I'm not getting how you are associating P2P with this - not making sense) Each Resource Host will get a new IP-address, to be used for tunneling traffic between Resource Hosts. 
+If environment need to be created across several remote peers, Subutai will create P2P connection on each Resource Host. All of these P2P connections will be connected to the single swarm. Each Resource Host will get a new IP-address, to be used for tunneling traffic between Resource Hosts. 
 
 ##Container Networking
 When containers interact with each other, they know nothing about their location. Inside an environment container to container traffic appears just like simple LAN traffic. Tunneling with VXLAN and P2P are lower level aspects of the implementation that containers in environments never see.  
@@ -86,13 +86,14 @@ All containers in an environment have unique static IP-addresses defined and man
 
 If a locally created container is not associated with an environment, it will receive an IP-address from the DHCP server configured in each Resource Host. This container will get access to the Internet over the NAT. This container can later be reconfigured to participate in a defined VLAN. 
  
-The network configuration of containers are setup during the LXC build in the start/stop scripts. When starting containers the system checks if a virtual switch is configured for this container and if a VLAN is assigned to it. It then connects the container's port to the correct port on the virtual switch for the environment. (AOK: please check meaning is preserved in last sentence - I made many changes)
+The network configuration of containers are setup during the LXC build in the start/stop scripts. When starting containers the system checks if a virtual switch is configured for this container and if a VLAN is assigned to it. It then connects the container's port to the correct port on the virtual switch for the environment.
 
 ##SSH To Container
 Environment owner can directly access containers via SSH. This functionality is implemented using the following events across systems: 
 
  - Owners can join the environment network through a P2P connection on any host running the p2p daemon;
- - Each Resource Host forwards traffic only from the p2p interface to the each container based on a special port; (AOK: please provide more detail to clarify - this is hard to understand)
+ - Each Resource Host forwards traffic only from the p2p interface to the each container based on a special port; ![image](https://cloud.githubusercontent.com/assets/8612618/19623983/5be05728-9904-11e6-8334-70c64eddf634.png)
+ 
  - The SSH-server inside the container handles this SSH connection.
 
 This is commonly used by the Subutai Tray Application for convenient SSH access. It can be installed on any desktop OS to make connecting uber easy. Users just choose which container he they want to SSH into via a pulldown on the system tray. It handles the p2p join into the environment and launches a terminal shell with the proper SSH command. 
