@@ -1,5 +1,5 @@
 #### Vxlan
-`subutai vxlan <options> <arguments>` - VXLAN tunnel operations
+`subutai vxlan <options> <arguments>` - manage VXLAN tunnels
 
 Options:
 
@@ -17,3 +17,5 @@ Example:
 Description:
 
 Subutai VXLAN is network layer built on top of P2P swarms and intended to be environment communication bridges between physically separate hosts. Each Subutai environment has its own separate VXLAN tunnel so all internal network traffic goes through isolated channels.    
+
+(AOK a diagram would be nice here and are these VXLAN tunnels from RH to RH in another peer - please clarify)
