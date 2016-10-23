@@ -1,5 +1,5 @@
 #### Stop
-`stop <container>` - stop Subutai container
+`stop <container>` - stop a Subutai container
 
 Example:
 
@@ -7,4 +7,4 @@ Example:
 
 Description:
 
-Stops Subutai container with resulting state check.
+Stops a Subutai container with an additional state check.
