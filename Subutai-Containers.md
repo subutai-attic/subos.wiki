@@ -30,32 +30,44 @@ Template installation possible through Subutai CLI and executes with a single co
 New Subutai template can be built on top of existing one; they will be called child and parent accordingly. This hierarchy allows anyone easily create its own template without doubts about properly configured base system. Besides, it gives big advantage in disc space usage: deployment of 10 containers with Hadoop requires only one root template, whereas 10 running instances will be just copy-on-write "clones" of this template.  
 Currently, Subutai has three root templates ("master" - Ubuntu 14.04, "ubuntu16" - Ubuntu 16.04 and "debian" - Debian 16.04) and many different commonly used products based on those parents. 
 
-//Here need to show the difference between promote and export
-
-Technically, template file is an archive with following content:
+Technically, template is just "locked-down" container which cannot be started; its filesystem is in read-only mode. Any container can be converted to template using [promote](https://github.com/subutai-io/subos/wiki/Promote) command and, vise-versa, [demote](https://github.com/subutai-io/subos/wiki/Demote) turns template into container.  
+Promoted container can be exported to template single archive which may be distributed to other hosts and then [imported](https://github.com/subutai-io/subos/wiki/Import) by putting file into `/mnt/lib/lxc/tmpdir` or by publishing it to global Template Repository.  
+Template archive is consists of following content:
 - Btrfs "deltas" is a set of binary files which are just difference between parent and child filesystems, result of `btrfs send` command.
 - Configuration file with standard LXC and additional Subutai values related to network configuration, pre-start hooks, custom mountpoint, etc.
 - "Packages" file which includes list of additionally installed debs comparing with parent's system. This information may be useful if user want to know how certain template was prepared.  
 
-This archive may be easily prepare using Subutai [export](https://github.com/subutai-io/subos/wiki/Export) command. The algorithm is following:  
+[Export](https://github.com/subutai-io/subos/wiki/Export) command is purposed to build such template archive. Custom template can be easily prepared in three steps: 
 
 1. Create new container using certain parent template, for example: `subutai clone openjre8 j1`
 2. Attach to new, `lxc-attach j1` and make required changes
-3. Quit container and run `subutai export j1`. That's it, template archive will be ready in a moment. 
- 
-Export command will do all filesystem, networking and other operations transparently.   
+3. Quit container and run `subutai export j1`. 
 
-// Few sentences about template archive distribution 
-
-
+That's it, template archive will be ready in a moment. 
+  
 #### Security
-- (Un)privileges   
-- System level security
-- Closed ports and SSH pass  
+Subutai containers, Agent and other related processes run under root user privileges, however, this won't give more possibilities to take over host system even if attacker somehow manage to escape compromised container. All containers in system runs with shifted uids and gids which means that uid 0 (root) in the container is actually non-existent user with zero privileges in host system. Each Subutai container has its own dedicated range of uids and gids so unauthorized access between different containers even in the same environment is still not possible. Container's uids and gids ranges are set in configuration file with key "lxc.id_map".
+
+As default system configuration each new container which is being created by Subutai doesn't have any forwarded network ports (except management Web interface) and, moreover, SSH server is configured not to accept password authentication; public key is the only way to access container's SSH. Subutai provides several ways to users to setup his SSH keys and have an unimpeded direct access to his containers, so by default other options are forbidden.    
   
 #### Monitoring
-What monitored?  
-How monitored?
+Container (and host system) resources consumption monitoring is based on collecting data either by reading certain files from `/proc` or `/sys` system mountpoints or by executing utilities, such as `df` or `btrfs`. These operations are executed by Subutai Agent continuously as background task with 10-30 seconds delay and gathered information is sent to Management server where it will be stored in time-series database. Monitoring data stored as array of points for each monitored resource, which are:  
+* Network: incoming, outgoing  
+* Disks: total, free
+* CPU:  user, nice, system, idle, iowait
+* Memory: active, buffered, cached, free 
+
+Collected information may be retrieved from database using CLI command [metrics](https://github.com/subutai-io/subos/wiki/Metrics), but result is not really human-friendly because it is mainly purposed to draw graphs in Management Web UI. For example, below is JSON with monitoring data for single container for period of 5 minutes:  
+
+    {"Metrics":[{"Series":[{"name":"lxc_cpu","tags":{"type":"system"},"columns":["time","value"],"values":[[1477237800,0],[1477237860,0],[1477237920,0],[1477237980,0],[1477238040,0],[1477238100,0]]},{"name":"lxc_cpu","tags":{"type":"user"},"columns":["time","value"],"values":[[1477237800,0],[1477237860,0],[1477237920,0],[1477237980,0],[1477238040,0],[1477238100,0]]}],"Messages":null},{"Series":[{"name":"lxc_net","tags":{"iface":"00163ee199a0","type":"in"},"columns":["time","value"],"values":[[1477237800,0],[1477237860,0],[1477237920,0],[1477237980,0],[1477238040,0],[1477238100,0]]},{"name":"lxc_net","tags":{"iface":"00163ee199a0","type":"out"},"columns":["time","value"],"values":[[1477237800,156],[1477237860,208],[1477237920,208],[1477237980,208],[1477238040,208],[1477238100,156]]}],"Messages":null},{"Series":[{"name":"lxc_memory","tags":{"type":"cache"},"columns":["time","value"],"values":[[1477237800,2.64192e+07],[1477237860,2.64192e+07],[1477237920,2.64192e+07],[1477237980,2.64192e+07],[1477238040,2.64192e+07],[1477238100,2.64192e+07]]},{"name":"lxc_memory","tags":{"type":"rss"},"columns":["time","value"],"values":[[1477237800,4.89472e+06],[1477237860,4.89472e+06],[1477237920,4.89472e+06],[1477237980,4.89472e+06],[1477238040,4.89472e+06],[1477238100,4.89472e+06]]}],"Messages":null},{"Series":[{"name":"lxc_disk","tags":{"mount":"home","type":"used"},"columns":["time","value"],"values":[[1477237800,16384],[1477237860,16384],[1477237920,16384],[1477237980,16384],[1477238040,16384],[1477238100,16384]]},{"name":"lxc_disk","tags":{"mount":"opt","type":"used"},"columns":["time","value"],"values":[[1477237800,16384],[1477237860,16384],[1477237920,16384],[1477237980,16384],[1477238040,16384],[1477238100,16384]]},{"name":"lxc_disk","tags":{"mount":"rootfs","type":"used"},"columns":["time","value"],"values":[[1477237800,1.72032e+07],[1477237860,1.72032e+07],[1477237920,1.72032e+07],[1477237980,1.72032e+07],[1477238040,1.72032e+07],[1477238100,1.72032e+07]]},{"name":"lxc_disk","tags":{"mount":"var","type":"used"},"columns":["time","value"],"values":[[1477237800,1.114112e+06],[1477237860,1.114112e+06],[1477237920,1.114112e+06],[1477237980,1.114112e+06],[1477238040,1.114112e+06],[1477238100,1.114112e+06]]}],"Messages":null}]}
+
+To optimize time-series database performance and disc space usage, monitoring data is being aggregated according to following policy:  
+ - information about last hour is not changing and stored as it comes, ie. with intervals 10-30 seconds, depends on SS <-> Agent communication activity
+ - last day monitoring data is composed of points with average values of 1 minute interval  
+ - last 7 days aggregates to 5 minute intervals  
+ - data older than 7 days is being flushed   
+
+Besides monitoring information, Subutai counts allocated resources and compares it with quota, configured for this particular container and type of resource. Next paragraph will describe it.  
 
 #### Quotas
 What can be quoted?  
