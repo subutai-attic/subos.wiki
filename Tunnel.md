@@ -16,5 +16,8 @@ Examples:
 
 Description:
 
-Tunnel feature is based on SSH tunnels in combination with Subutai CDN and may be useful as easy solution for NAT bypassing. In Subutai, tunnels are being used to access SS web UI from Hub, open direct connection to containers, etc. There are two types of channels - local (default), which is created from destination address to host and global (`-g` flag), from destination to nearest CDN node. Besides, tunnel may be permanent (default) and temporary (`ttl` in seconds). Default destination port is 22.  
-Subutai tunnels has continuous state check mechanism which keeps opened tunnels alive and closes outdated tunnels to keep system network connections clean. This mechanism may re-create tunnel if it was dropped unintentionally (system reboot, network interruption, etc.), but newly created tunnel will have different "entrance" socket.             
+The tunnel feature is based on SSH tunnels and works in combination with Subutai Helpers (AOK: this is not technical a CDN thing) and serves as an easy solution for bypassing NATs. In Subutai, tunnels are used to access the SS management server's web UI from the Hub, and open direct connection to containers, etc. There are two types of channels - local (default), which is created from destination address to host and global (`-g` flag), from destination to nearest CDN node. Tunnels may also be set to be permanent (default) or temporary (`ttl` in seconds). The default destination port is 22.
+
+(AOK: again why are we saying nearest CDN node - is this not a Hub Helper ? )
+  
+Subutai tunnels have a continuous state checking mechanism which keeps opened tunnels alive and closes outdated tunnels to keep the system network connections clean. This mechanism may re-create a tunnel if it was dropped unintentionally (system reboot, network interruption, etc.), but newly created tunnels will have different "entrance" socket (AOK: port ?).
