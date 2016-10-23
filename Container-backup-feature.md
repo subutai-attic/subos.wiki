@@ -22,7 +22,7 @@ With the same name, on _/mnt/backups_, have .changelog file (_container_datetime
 
 **Restore:**<br />
 `subutai restore container_name UTCDate new_container_name`<br /><br />
-Restore - it is serial unpacking of backuped deltas. (From Full to last Incremental backup).
-container_name - name of container to restore.
-UTCDate - date of backup
-new_container_name - name of new container.
+Restore - it is serial unpacking of backuped deltas. (From Full to last Incremental backup).<br />
+container_name - name of container to restore.<br />
+UTCDate - date of backup.<br />
+new_container_name - name of new container.<br />
