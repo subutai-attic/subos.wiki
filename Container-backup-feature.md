@@ -5,7 +5,7 @@ Backup feature have 3 components:
 * Scheduler
 * CLI - Subutai command binding for backup/restore
 
-![](https://cdn.subut.ai:8338/kurjun/rest/raw/get?name=backup-github-wiki.png)
+![](asserts/backup-github-wiki.png)
 
 ## Backup Plugin:
 Is plugin for Web Management.<br />
