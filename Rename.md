@@ -1,5 +1,5 @@
 #### Rename
-`rename <old name> <new name>` - rename Subutai container
+`rename <old name> <new name>` - rename a Subutai container
 
 Example:
 
@@ -7,4 +7,4 @@ Example:
 
 Description:
 
-Rename Subutai container including filesystem paths, configuration values, etc.
+Renames a Subutai container impacting filesystem paths, configuration values, etc.
