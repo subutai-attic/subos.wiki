@@ -73,7 +73,6 @@ In addition to checking for changes on every heartbeat (every 30 seconds), the S
 
 Since requests from the Management Server can be processed in parallel we use additional throttling techniques to reduce load: if the previous heartbeat was sent less then 5 seconds ago and an action is taken, instead of sending a new heartbeat immediately we delay it for 5 seconds. This tactic keeps load from heartbeat operations low to be able to respond to Management Server requests quickly. 
 
-We plan to add the ability to send incremental changes in the heartbeat soon. (AOK: is this what you mean?)
 We are planning to add sending incremental changes in the heartbeat to prevent sending full heartbeat every time.
 
 ##Request/Response
