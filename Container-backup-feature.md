@@ -11,7 +11,7 @@ Currently support:<br />
 * Restore container from local storage.<br />
 
 **Backup:**<br />
-`subutai backup <container_name> [-full]`<br /><br />
+`subutai backup <container_name> [-full]`<br />
 
 Full backup - create full delta-file of each subvolume.<br />
 Incremental backup - create delta-file with diff of changes between current and last snapshots.<br />
@@ -21,7 +21,7 @@ All delta files packing to archives - _/mnt/backups/container_datetime.tar.gz_ (
 With the same name, on _/mnt/backups_, have .changelog file (_container_datetime_Full_changelog.txt_) - list of modified (new/modified/Deleted) files between two snapshots.<br /><br />
 
 **Restore:**<br />
-`subutai restore container_name UTCDate new_container_name`<br /><br />
+`subutai restore container_name UTCDate new_container_name`<br />
 Restore - it is serial unpacking of backuped deltas. (From Full to last Incremental backup).<br />
 container_name - name of container to restore.<br />
 UTCDate - date of backup.<br />
