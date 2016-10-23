@@ -1,9 +1,10 @@
 #### Promote
-`promote <container>` - promote Subutai container to template
+`promote <container>` - promote Subutai container to a template
 
 Example:
 
     subutai promote container1
 
 Description:
-Promote command turns Subutai container into template which may be cloned with "clone" command. Promote includes several simple steps, such as dropping container configuration to default values, writing down list of installed packages (this step requires target container to be running), setting container filesystem to read-only mode.     
+
+The promote binding turns a Subutai container into container template which may be cloned with "clone" command. Promote executes several simple steps, such as dropping a container's configuration to default values, dumping the list of installed packages (this step requires the target container to still be running), and setting the container's filesystem to read-only to prevent changes.
