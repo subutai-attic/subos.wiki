@@ -1,28 +1,38 @@
-Container backup feature uses for store backup of containers on local storages.<br />
+The container backup feature is used to block level backup container filesystems to local storage.
 
-Backup/restore functionality based on BTRFS sub-volume snapshot feature. 
-Backup process analyzing list of container's mount-points and create separated snapshots for each of them. If backup is incremental, will be generated file with list of changed files between current and last backup snapshots. After, backup process is calculating deltas of changes and archive it. These snapshots are stored **infinitely**.<br /> 
-As first step restore process generating list of backup archives to restore. For each archive, all contained deltas will be restored to related sub-volumes in temporary dir. After, temporary dir will be moved to container's directory.<br />
+The feature is designed to use the snapshotting capabilities of copy-on-write file systems. We had started by first supporting ZFS, however due to licensing issues we switched to using BTRFS. Subutai containers use BTRFS sub-volumes for their filesystem backing stores. We take snapshots off these file systems.
 
+The backup process analyzes a list of container mount-points and creates separated snapshots for each of them. If the backup is to be incremental, a file will be generated with a list of changed files between the current and last backup snapshot. The backup process then calculates binary deltas representing changed blocks between the two snapshots. It dumps these changed blocks into an archive to be permanently stored.
+
+(AOK: I added some more information to explain things like the use of changed blocks, am I correct?)
+
+The first step of the restoration process is to generate a list of backup archives to restore. For each archive, all the contained deltas will be restored to their associated sub-volumes in a temporary dir. When restoration is complete, the temporary dir is moved to container's directory. (AOK: here do you mean that we swap out the file system? Or is there actually some kind of move operation taking place?)
 
 # CLI:
-Currently support:<br />
-* Backup [Full | Incremental] container to local storage.<br />
-* Restore container from local storage.<br />
 
-**Backup:**<br />
-`subutai backup <container_name> [-full]`<br />
+(AOK: Please (1) separate the CLI usage information here and put it into the wiki section with the rest of the Subutai CLI commands and use the same format that they use. (2) Use the material above as a developers guide but provide more information like where the files are put, the format, the archive format, file listings etc. Keep in mind as a short developer guide someone should be able to add for example ZFS in addition to BTRFS so give enough information so it can be handled without you holding anyone's hand)
 
-Full backup - create full delta-file of each subvolume.<br />
-Incremental backup - create delta-file with diff of changes between current and last snapshots.<br />
+The feature currently supports:
 
-Snapshots stores in _/mnt/backups/container_name/datetime/_ path.<br />
-All delta files packing to archives - _/mnt/backups/container_datetime.tar.gz_ (or container_datetime_Full.tar.gz, for full backups).<br />
-With the same name, on _/mnt/backups_, have .changelog file (_container_datetime_Full_changelog.txt_) - list of modified (new/modified/Deleted) files between two snapshots.<br /><br />
+* Backup [Full | Incremental] container to local storage.
+* Restore container from local storage.
 
-**Restore:**<br />
-`subutai restore container_name UTCDate new_container_name`<br />
-Restore - it is serial unpacking of backuped deltas. (From Full to last Incremental backup).<br />
-container_name - name of container to restore.<br />
-UTCDate - date of backup.<br />
-new_container_name - name of new container.<br />
+**Backup:**
+`subutai backup <container_name> [-full]`
+
+Full backup - create full delta-file of each sub-volume.
+Incremental backup - create delta-file with diff of changes between current and last snapshots.
+
+Snapshots are stored under the following path: _/mnt/backups/container_name/datetime/_.
+All delta archive files use the following naming format and placement on the filesystem - _/mnt/backups/container_datetime.tar.gz_ (or container_datetime_Full.tar.gz, for full backups).
+A change log file is placed under _/mnt/backups_ with the same base filename but with extension .changelog (_container_datetime_Full_changelog.txt_) - list of modified (new/modified/Deleted) files between two snapshots. (AOK: please clarify this: I guess you're trying to describe the format of the changelog?)
+
+**Restore:**
+`subutai restore container_name UTCDate new_container_name` (AOK: again use the same format style that we use for the CLI commands and put this under a CLI page in the CLI section)
+Restore - it is serial unpacking of backed deltas (AOK: do not understand - do you mean to say that the we serially unpack the blocks with the restore command from the archive?). (From Full to last Incremental backup).
+
+container_name - the name of container to restore.
+UTCDate - date of backup.
+new_container_name - name of new container.
+
+(AOK: General notes - again you need to break this page up into 2 pages: (a) developer's guide, (b) CLI documentation using format used for CLI command pages - no need for these <br/> tags at the end. )
