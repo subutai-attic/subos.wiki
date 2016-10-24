@@ -39,6 +39,7 @@ A changelog file is placed under _/mnt/backups_ with the same base filename but 
 ```
 
 **Changelog file:**
+
 Changelog generating only for incremental backups. It is contain list of modified files between last and current snapshot.
 To generate changelog used _rsync_ tool.
 Example of changelog file:
