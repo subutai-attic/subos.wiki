@@ -72,7 +72,8 @@ To optimize time-series database performance and disc space usage, monitoring da
 Besides monitoring information, Subutai counts allocated resources and compares it with quota, configured for this particular container and type of resource. Next paragraph will describe it.  
 
 #### Quotas
-Subutai has an option to setup resource quotas for running containers; using standard low-level system mechanisms, CLI provides a handy way to manage them. [Quota](https://github.com/subutai-io/subos/wiki/Quota) binding 
+Subutai has an option to setup resource quotas for running containers; using standard low-level system mechanisms, CLI command [quota](https://github.com/subutai-io/subos/wiki/Quota) provides a handy way to manage them.  
+Following resources may be limited by quota mechanism:
 
 - Network quota uses OpenVswitch interface limitation policy to control traffic throughput  
 - Disk usage limits implemented by setting Btrfs quota parameter for each subvolume
