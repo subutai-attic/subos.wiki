@@ -8,7 +8,7 @@ The first step of the restoration process is to generate a list of backup archiv
 When restoration is complete, the temporary dir is moved to container's directory.
 
 (AOK: here do you mean that we swap out the file system? Or is there actually some kind of move operation taking place?  
-A: Yeah, it is move operation - technically, it is like change  sub-volume mountpoint.
+A: Yeah, it is move operation - it is like change  sub-volume mountpoint.
 )
 
 
