@@ -1,8 +1,3 @@
-**Document is still in development**
-
-
-
-
 ### Subutai containers
 
 #### Introduction  
@@ -16,10 +11,17 @@ Here are a few words which better to be described before we start:
 * **Environment** - logical structure formed by a set of common characteristics, such as single environment ID, P2P swarm and VLAN. Environment can be distributed to multiple resource hosts in single peer as well as to multiple peers and all containers inside this environment will have direct network access to each other; doesn't matter how "far" they are actually located.
 
 #### Filesystem
-Subutai container uses Btrfs copy-on-write filesystem as backend because of such abilities as creating snapshots, subvolumes, flexible quota mechanism, etc. Snapshoting is a base feature for Subutai templates and backups, it allows us to have containers with almost zero size on disk and create tens of continers copy in a seconds. Subvolumes provides more flexibility and reliability in user data storing - each container has its own separate partition and, moreover, each container's main mountpoints are separated into subvolumes. Finally, quota mechanism provides us a way to comfortably tune allowed size for each of those subvolumes. All these functions and mechanism leads Subutai to reliable and effecient way of resource sharing and data management.
+Subutai container uses Btrfs copy-on-write filesystem as backend because of such abilities as creating snapshots, subvolumes, flexible quota mechanism, etc. Snapshoting is a base feature for Subutai templates and backups, it allows us to have containers with almost zero size on disk and create tens of continers copy in a seconds. Subvolumes provides more flexibility and reliability in user data storing - each container has its own separate partition and, moreover, each container's main mountpoints are separated into subvolumes. Finally, quota mechanism provides us a way to comfortably tune allowed size for each of those subvolumes. All these functions and mechanism leads Subutai to reliable and effecient way of resource sharing and data management.  
+To start using Subutai with all described advantages, host should have at least one free volume available for Btrfs filesystem deployment. Subutai installation package contains `btrfsinit` script intended to provide an automated volume formatting, mounting and systemd unit preparation:   
+> ~# btrfsinit /dev/sdd  
 
-//Not finished yet    
+After this Btrfs backend is ready to deploy Subutai containers. Each container has four separate subvolume:  
+- rootfs  
+- home  
+- var  
+- opt  
 
+This structure provides more reliability in case of corruption of one of container's subvolume. Besides, each subvolume quota may be configured separately which gives more opportunity for disc usage optimization. 
      
 #### Network
 Subutai Network is a big topic and it deserves a separate [page](https://github.com/subutai-io/subos/wiki/Subutai-Network)
@@ -70,5 +72,12 @@ To optimize time-series database performance and disc space usage, monitoring da
 Besides monitoring information, Subutai counts allocated resources and compares it with quota, configured for this particular container and type of resource. Next paragraph will describe it.  
 
 #### Quotas
-What can be quoted?  
-How it works? 
+Subutai has an option to setup resource quotas for running containers; using standard low-level system mechanisms, CLI provides a handy way to manage them. [Quota](https://github.com/subutai-io/subos/wiki/Quota) binding 
+
+- Network quota uses OpenVswitch interface limitation policy to control traffic throughput  
+- Disk usage limits implemented by setting Btrfs quota parameter for each subvolume
+- Cpu and Cpuset uses kernel cgroups mechanism to control CPU time and number of cores which can be used by containers processes   
+- Ram usage is controlled by LXC library which is based on low-level kernel functions
+
+Besides setting resource quota, Subutai allows setup threshold values; for example, threshold of 80% for CPU usage will trigger the alert in Agent which will be sent to Management server for further alert steps. By default, newly created container doesn't have any quota - it should be configured separately, after clone operation.  
+Both, quota values and threshold values are saved to container configuration file to allow Agent process read it during check background tasks.  
