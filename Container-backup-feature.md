@@ -50,37 +50,3 @@ added /var/cache/apt/pkgcache.bin
 modified /var/lib/apt/
 deleted /roor/somefile
 ```
-
-(AOK: please clarify this: I guess you're trying to describe the format of the changelog?  
-)
-
-
-
-# CLI:
-
-(AOK: Please (1) separate the CLI usage information here and put it into the wiki section with the rest of the Subutai CLI commands and use the same format that they use. (2) Use the material above as a developers guide but provide more information like where the files are put, the format, the archive format, file listings etc. Keep in mind as a short developer guide someone should be able to add for example ZFS in addition to BTRFS so give enough information so it can be handled without you holding anyone's hand)
-
-The feature currently supports:
-
-* Backup [Full | Incremental] container to local storage.
-* Restore container from local storage.
-
-**Backup:**
-`subutai backup <container_name> [-full]`
-
-Full backup - create full delta-file of each sub-volume.
-Incremental backup - create delta-file with diff of changes between current and last snapshots.
-
-Snapshots are stored under the following path: _/mnt/backups/container_name/datetime/_.
-All delta archive files use the following naming format and placement on the filesystem - _/mnt/backups/container_datetime.tar.gz_ (or container_datetime_Full.tar.gz, for full backups).
-A change log file is placed under _/mnt/backups_ with the same base filename but with extension .changelog (_container_datetime_Full_changelog.txt_) - list of modified (new/modified/Deleted) files between two snapshots. (AOK: please clarify this: I guess you're trying to describe the format of the changelog?)
-
-**Restore:**
-`subutai restore container_name UTCDate new_container_name` (AOK: again use the same format style that we use for the CLI commands and put this under a CLI page in the CLI section)
-Restore - it is serial unpacking of backed deltas (AOK: do not understand - do you mean to say that the we serially unpack the blocks with the restore command from the archive?). (From Full to last Incremental backup).
-
-container_name - the name of container to restore.
-UTCDate - date of backup.
-new_container_name - name of new container.
-
-(AOK: General notes - again you need to break this page up into 2 pages: (a) developer's guide, (b) CLI documentation using format used for CLI command pages - no need for these <br/> tags at the end. )
