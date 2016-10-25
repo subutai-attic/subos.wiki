@@ -18,7 +18,7 @@ The import command deploys a Subutai template on a Resource Host. The import alg
 
 If Internet access is lost, or it is not possible to upload custom templates to the repository, the filesystem path `/mnt/lib/lxc/tmpdir/` could be used as local repository; the import sub command checks this directory if a requested published template or the global repository is not available.
 
-The import binding handles security checks to confirm the authenticity and integrity of templates. Besides using strict SSL connections for downloads, it checks verifies the fingerprint and its checksum for each template: an MD5 hash sum signed with author's GPG key. Import executes different integrity and authenticity checks of the template transparent to the user to protect system integrity from all possible risks related to template data transfers over the network.  
+The import binding handles security checks to confirm the authenticity and integrity of templates. Besides using strict SSL connections for downloads, it verifies the fingerprint and its checksum for each template: an MD5 hash sum signed with author's GPG key. Import executes different integrity and authenticity checks of the template transparent to the user to protect system integrity from all possible risks related to template data transfers over the network.  
 
 The template's version may be specified with the `-v` option. By default import retrieves the latest available template version from repository.
 
