@@ -10,6 +10,8 @@
 
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
 
+[**HUB Helpers**](https://github.com/subutai-io/subos/wiki/HUB-Helpers)
+
 <details> 
  <summary>[**CLI**](https://github.com/subutai-io/subos/wiki/CLI)</summary>
    [attach](https://github.com/subutai-io/subos/wiki/Attach)		
@@ -40,4 +42,4 @@
    [vxlan](https://github.com/subutai-io/subos/wiki/Vxlan)
 </details>
 
-[**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)		
+[**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)
