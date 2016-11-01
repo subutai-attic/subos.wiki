@@ -12,7 +12,7 @@ Options:
 
 Example:
 
-    subutai management_network tunnel --create vxlan1 --remoteip 10.220.22.2 --vlan 100 --vni 12345
+    subutai vxlan --create vxlan1 --remoteip 10.220.22.2 --vlan 100 --vni 12345
 
 Description:
 
