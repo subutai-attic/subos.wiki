@@ -2,7 +2,7 @@
 
 [**Subutai Containers**](https://github.com/subutai-io/subos/wiki/Subutai-Containers)
 
-[**Container backup**](https://github.com/subutai-io/subos/wiki/Container-backup-feature)
+[**Container Backup**](https://github.com/subutai-io/subos/wiki/Container-backup-feature)
 
 [**Subutai Agent workflow**](https://github.com/subutai-io/subos/wiki/Subutai-Agent-workflow)
 
