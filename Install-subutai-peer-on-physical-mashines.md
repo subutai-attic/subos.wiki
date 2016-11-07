@@ -20,6 +20,7 @@ First we install Snappy Ubuntu OS on both physical machines:
 5|Sync to apply all changes with HDD|`sync`<br />`reboot`.
 
 **NOTE** If you can dd Snappy onto the drive without booting another OS first then all the power to you.
+**NOTE** If you want using Snappy Ubuntu Core on some hypervisor (eg KVM), you can use OVA based import of Snappy image. More information you can find [Here](https://insights.ubuntu.com/2015/01/15/snappy-ubuntu-core-now-on-the-hypervisor-of-your-choice-with-ova/).
 
 Next we install snappy packages.  
 Snappy package for management looks like:  
