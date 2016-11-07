@@ -28,7 +28,7 @@ Snappy package for management looks like:
 ### So steps for management:
 **Step No**|**Description**|**Command**
 --- | --- | ---
-1|get snappy package|wget https://eu0.cdn.subut.ai:8338/kurjun/rest/file/get?name=subutai_4.0.6_amd64-dev.snap -P /tmp |
+1|get snappy package|`wget https://eu0.cdn.subut.ai:8338/kurjun/rest/file/get?name=subutai_4.0.6_amd64-dev.snap -P /tmp` |
 2|install snappy package|`sudo snappy install --allow-unauthenticated /tmp/subutai_4.0.6_amd64-dev.snap`
 3|create btrfs file system for DATA<br />(for example we second HDD is /dev/sdc)|`sudo btrfsinit /dev/sdc`
 4|Optional:<br />if we don't need Snappy auto-upgrade we can turn it off|`systemctl stop snappy-autopilot.service`<br />`systemctl disable snappy-autopilot.service`<br />`systemctl stop snappy-autopilot.timer`<br />`systemctl disable snappy-autopilot.timer`<br />`mount -o remount,rw /`<br />`rm -rf /lib/systemd/system/snappy-autopilot.timer`<br />|
