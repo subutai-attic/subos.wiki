@@ -69,7 +69,7 @@ You can use OVA based Snappy image to create the VM on the target hypervisor. Mo
 
 1. Create a new virtual machine on the Hypervisor using this [OVA file](https://insights.ubuntu.com/2015/01/15/snappy-ubuntu-core-now-on-the-hypervisor-of-your-choice-with-ova/)
 2. Add an extra hard drive to the new virtual machine
-3. Start up the virtual machine and install the snap just as you would above for a physical machine installation
+3. Start up the virtual machine, setup a btrfs partition and install the snap just as you would above for a physical machine installation:
 
 **Step No**|**Description**|**Command**
 --- | --- | ---
