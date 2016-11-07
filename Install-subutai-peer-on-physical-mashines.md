@@ -15,7 +15,7 @@ First we install Snappy Ubuntu OS on both physical machines:
 --- | --- | ---
 1|Prepare USB flash with Ubuntu Desktop (for live boot - not installation)||
 2|Boot physical machine with Ubuntu Desktop (live boot)||
-3|Get snappy image|wget http://releases.ubuntu.com/15.04/ubuntu-15.04-snappy-amd64-generic.img.xz|
+3|Get snappy image|`wget http://releases.ubuntu.com/15.04/ubuntu-15.04-snappy-amd64-generic.img.xz`|
 4|Burn HDD with Snappy image|unxz -c ubuntu-15.04-snappy-amd64-generic.img.xz<br />sudo dd of=/dev/sdX bs=32M
 5|Sync to apply all changes with HDD|`sync`<br />`reboot`.
 
