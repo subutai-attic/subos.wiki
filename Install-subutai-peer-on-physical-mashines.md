@@ -7,7 +7,7 @@ Physical machine requirements:
 * HDD: 8GB or more  
 * HDD2: 8GB or more  
 * MEMORY: 2GB or more  
-* NICS: 2
+* NICS: 1
 
 First we install Snappy Ubuntu OS on both physical machines:  
 
@@ -33,5 +33,8 @@ Snappy package for management looks like:
 3|create btrfs file system for DATA<br />(for example we second HDD is /dev/sdc)|`sudo btrfsinit /dev/sdc`
 4|Optional:<br />if we don't need Snappy auto-upgrade we can turn it off|`systemctl stop snappy-autopilot.service`<br />`systemctl disable snappy-autopilot.service`<br />`systemctl stop snappy-autopilot.timer`<br />`systemctl disable snappy-autopilot.timer`<br />`mount -o remount,rw /`<br />`rm -rf /lib/systemd/system/snappy-autopilot.timer`<br />|
 5|Import Management|`subutai import management`
+
+**Network configuration:**
+Agent process trying to get address from DHCP server on your network.
 
 Your installation is complete. Open address of your server in web-browser and start using Subutai Social.
