@@ -80,7 +80,8 @@ You can use OVA based Snappy image to create the VM on the target hypervisor. Mo
 5|Import Management|`subutai import management`
 On `import` the command will show you the address of the Subutai Social Web Console and default login credentials.
 
->root@rh1474266321:~# subutai import management
+```
+root@rh1474266321:~# subutai import management
 INFO[2016-11-07 04:48:44] [Importing management]
 INFO[2016-11-07 04:48:44] [Version: 4.0.6, branch: dev]
 INFO[2016-11-07 04:48:44] [Template's owner signature verified]
@@ -91,6 +92,7 @@ INFO[2016-11-07 04:48:52] [Subutai Management UI will be shortly available at ht
 INFO[2016-11-07 04:48:52] [login: admin]
 INFO[2016-11-07 04:48:52] [password: secret]
 INFO[2016-11-07 04:48:52] [********************]
+```
 
 **Network configuration:**
 Agent process tries to get address from DHCP server on your network.
