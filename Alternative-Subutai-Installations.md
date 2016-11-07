@@ -63,6 +63,37 @@ Visit [Quick start page](https://subutai.io/getting-started.html) to learn more 
 Installing on Other Hypervisors
 --------
 
-The only difference with installing on other hypervisors is just the Snappy installation and adding the extra disk through whatever mechanisms offered by the hypervisor.
- 
+The only difference with installing on other hypervisors and bare metal machines is just the Snappy installation and adding the extra disk through mechanisms offered by the hypervisor.
+
 You can use OVA based Snappy image to create the VM on the target hypervisor. More information you can find [Here](https://insights.ubuntu.com/2015/01/15/snappy-ubuntu-core-now-on-the-hypervisor-of-your-choice-with-ova/).
+
+1. Create a new virtual machine on the Hypervisor using this [OVA file](https://insights.ubuntu.com/2015/01/15/snappy-ubuntu-core-now-on-the-hypervisor-of-your-choice-with-ova/)
+2. Add an extra hard drive to the new virtual machine
+3. Start up the virtual machine and install the snap just as you would above for a physical machine installation
+
+**Step No**|**Description**|**Command**
+--- | --- | ---
+1|get snappy package|`wget https://eu0.cdn.subut.ai:8338/kurjun/rest/file/get?name=subutai_4.0.6_amd64-dev.snap -P /tmp` |
+2|install snappy package|`sudo snappy install --allow-unauthenticated /tmp/subutai_4.0.6_amd64-dev.snap`
+3|create btrfs file system for DATA<br />(for example we second HDD is /dev/sdc)|`sudo btrfsinit /dev/sdc`
+4|Optional:<br />if we don't need Snappy auto-upgrade we can turn it off|`systemctl stop snappy-autopilot.service`<br />`systemctl disable snappy-autopilot.service`<br />`systemctl stop snappy-autopilot.timer`<br />`systemctl disable snappy-autopilot.timer`<br />`mount -o remount,rw /`<br />`rm -rf /lib/systemd/system/snappy-autopilot.timer`<br />|
+5|Import Management|`subutai import management`
+On `import` the command will show you the address of the Subutai Social Web Console and default login credentials.
+
+>root@rh1474266321:~# subutai import management
+INFO[2016-11-07 04:48:44] [Importing management]
+INFO[2016-11-07 04:48:44] [Version: 4.0.6, branch: dev]
+INFO[2016-11-07 04:48:44] [Template's owner signature verified]
+INFO[2016-11-07 04:48:44] [Unpacking template management]
+INFO[2016-11-07 04:48:46] [Installing template management]
+INFO[2016-11-07 04:48:52] [********************]
+INFO[2016-11-07 04:48:52] [Subutai Management UI will be shortly available at https://172.31.2.211:8443]
+INFO[2016-11-07 04:48:52] [login: admin]
+INFO[2016-11-07 04:48:52] [password: secret]
+INFO[2016-11-07 04:48:52] [********************]
+
+**Network configuration:**
+Agent process tries to get address from DHCP server on your network.
+
+Your installation is complete.  
+Visit [Quick start page](https://subutai.io/getting-started.html) to learn more about Subutai Social Web Console.
