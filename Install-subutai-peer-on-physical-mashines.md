@@ -35,7 +35,7 @@ Snappy package for management looks like:
 5|Import Management|`subutai import management`
 
 On `import` command output you can see address of Subutai Social Web Console and default login credentials.
-```bash
+```
 root@rh1474266321:~# subutai import management
 INFO[2016-11-07 04:48:44] [Importing management]
 INFO[2016-11-07 04:48:44] [Version: 4.0.6, branch: dev]
