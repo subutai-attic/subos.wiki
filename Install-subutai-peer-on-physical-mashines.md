@@ -54,4 +54,5 @@ INFO[2016-11-07 04:48:52] [********************]
 **Network configuration:**
 Agent process trying to get address from DHCP server on your network.
 
-Your installation is complete.
+Your installation is complete.  
+Visit our [Quick start page](https://subutai.io/getting-started.html) to learn more about Subutai Social Web Console.
