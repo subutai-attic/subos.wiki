@@ -46,7 +46,9 @@ INFO[2016-11-07 04:48:52] [********************]
 INFO[2016-11-07 04:48:52] [Subutai Management UI will be shortly available at https://172.31.2.211:8443]
 INFO[2016-11-07 04:48:52] [login: admin]
 INFO[2016-11-07 04:48:52] [password: secret]
-INFO[2016-11-07 04:48:52] [********************]```   
+INFO[2016-11-07 04:48:52] [********************]
+```   
+
 
 **Network configuration:**
 Agent process trying to get address from DHCP server on your network.
