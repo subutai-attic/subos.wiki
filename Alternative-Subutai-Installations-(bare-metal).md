@@ -1,9 +1,13 @@
-This example configuration will install a Subutai Peer with two Resource Hosts on 2 physical machines:  
-1. physical machine resource host with the management server  
-2. physical machine for extra resource host
+Installing on Physical Machines
+--------
 
-Physical machine requirements:  
-* CPU: corei3 or higher  
+This HowTo steps you through a peer installation with two physical machines acting as resources hosts:
+
+1. physical machine resource host running the management server container host  
+2. another physical machine resource host to add additional resources to your peer
+
+Physical machine requirements:
+* CPU: Core i3 or higher  
 * HDD: 8GB or more  
 * HDD2: 8GB or more  
 * MEMORY: 2GB or more  
