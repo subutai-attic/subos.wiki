@@ -23,14 +23,13 @@ First we install Snappy Ubuntu OS on both physical machines:
 4|Burn HDD with Snappy image|unxz -c ubuntu-15.04-snappy-amd64-generic.img.xz<br />sudo dd of=/dev/sdX bs=32M<br />where `sdX` - you first HDD
 5|Sync to apply all changes with HDD|`sync`<br />`reboot`.
 
-**NOTE** If you can dd Snappy onto the drive without booting another OS first then all the power to you.  
-**NOTE** If you want using Snappy Ubuntu Core on some hypervisor (eg KVM), you can use OVA based import of Snappy image. More information you can find [Here](https://insights.ubuntu.com/2015/01/15/snappy-ubuntu-core-now-on-the-hypervisor-of-your-choice-with-ova/).
+**NOTE** If you can dd and setup the boot into Snappy without using a surrogate live CD then all the power to you. 
 
-Next we install snappy packages.  
+### Next we install snappy packages.  
+
 Snappy package for management looks like:  
 `subutai_4.0.6_amd64-dev.snap`  
 
-### So steps for management:
 **Step No**|**Description**|**Command**
 --- | --- | ---
 1|get snappy package|`wget https://eu0.cdn.subut.ai:8338/kurjun/rest/file/get?name=subutai_4.0.6_amd64-dev.snap -P /tmp` |
@@ -39,7 +38,7 @@ Snappy package for management looks like:
 4|Optional:<br />if we don't need Snappy auto-upgrade we can turn it off|`systemctl stop snappy-autopilot.service`<br />`systemctl disable snappy-autopilot.service`<br />`systemctl stop snappy-autopilot.timer`<br />`systemctl disable snappy-autopilot.timer`<br />`mount -o remount,rw /`<br />`rm -rf /lib/systemd/system/snappy-autopilot.timer`<br />|
 5|Import Management|`subutai import management`
 
-On `import` command output you can see address of Subutai Social Web Console and default login credentials.
+On `import` the command will show you the address of the Subutai Social Web Console and default login credentials.
 ```
 root@rh1474266321:~# subutai import management
 INFO[2016-11-07 04:48:44] [Importing management]
@@ -54,9 +53,16 @@ INFO[2016-11-07 04:48:52] [password: secret]
 INFO[2016-11-07 04:48:52] [********************]
 ```   
 
-
 **Network configuration:**
-Agent process trying to get address from DHCP server on your network.
+Agent process tries to get address from DHCP server on your network.
 
 Your installation is complete.  
 Visit [Quick start page](https://subutai.io/getting-started.html) to learn more about Subutai Social Web Console.
+
+
+Installing on Other Hypervisors
+--------
+
+The only difference with installing on other hypervisors is just the Snappy installation and adding the extra disk through whatever mechanisms offered by the hypervisor.
+ 
+You can use OVA based Snappy image to create the VM on the target hypervisor. More information you can find [Here](https://insights.ubuntu.com/2015/01/15/snappy-ubuntu-core-now-on-the-hypervisor-of-your-choice-with-ova/).
