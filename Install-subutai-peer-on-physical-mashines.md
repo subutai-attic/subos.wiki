@@ -55,4 +55,4 @@ INFO[2016-11-07 04:48:52] [********************]
 Agent process trying to get address from DHCP server on your network.
 
 Your installation is complete.  
-Visit our [Quick start page](https://subutai.io/getting-started.html) to learn more about Subutai Social Web Console.
+Visit [Quick start page](https://subutai.io/getting-started.html) to learn more about Subutai Social Web Console.
