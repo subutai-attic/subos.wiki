@@ -34,7 +34,21 @@ Snappy package for management looks like:
 4|Optional:<br />if we don't need Snappy auto-upgrade we can turn it off|`systemctl stop snappy-autopilot.service`<br />`systemctl disable snappy-autopilot.service`<br />`systemctl stop snappy-autopilot.timer`<br />`systemctl disable snappy-autopilot.timer`<br />`mount -o remount,rw /`<br />`rm -rf /lib/systemd/system/snappy-autopilot.timer`<br />|
 5|Import Management|`subutai import management`
 
+On `import` command output you can see address of Subutai Social Web Console and default login credentials.
+```bash
+root@rh1474266321:~# subutai import management
+INFO[2016-11-07 04:48:44] [Importing management]
+INFO[2016-11-07 04:48:44] [Version: 4.0.6, branch: dev]
+INFO[2016-11-07 04:48:44] [Template's owner signature verified]
+INFO[2016-11-07 04:48:44] [Unpacking template management]
+INFO[2016-11-07 04:48:46] [Installing template management]
+INFO[2016-11-07 04:48:52] [********************]
+INFO[2016-11-07 04:48:52] [Subutai Management UI will be shortly available at https://172.31.2.211:8443]
+INFO[2016-11-07 04:48:52] [login: admin]
+INFO[2016-11-07 04:48:52] [password: secret]
+INFO[2016-11-07 04:48:52] [********************]```   
+
 **Network configuration:**
 Agent process trying to get address from DHCP server on your network.
 
-Your installation is complete. Open address of your server in web-browser and start using Subutai Social.
+Your installation is complete.
