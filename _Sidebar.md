@@ -42,4 +42,9 @@
    [vxlan](https://github.com/subutai-io/subos/wiki/Vxlan)
 </details>
 
-[**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)
+
+<details> 
+ <summary>[**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)</summary>
+   [What should I do when I see DUP packets when using the ping command?](https://github.com/subutai-io/subos/wiki/Attach)		
+   [How can I SSH into my remote peer's resource hosts?](https://github.com/subutai-io/subos/wiki/Backup)		
+</details>
