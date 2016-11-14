@@ -45,6 +45,6 @@
 
 <details> 
  <summary>[**FAQ**](https://github.com/subutai-io/subos/wiki/FAQ)</summary>
-   [What should I do when I see DUP packets when using the ping command?](https://github.com/subutai-io/subos/wiki/Attach)		
+   [What should I do when I see DUP packets when using the ping command?](https://github.com/subutai-io/subos/wiki/What-should-I-do-if-I-see-DUP-packets-during-ping-command%3F)		
    [How can I SSH into my remote peer's resource hosts?](https://github.com/subutai-io/subos/wiki/Backup)		
 </details>
