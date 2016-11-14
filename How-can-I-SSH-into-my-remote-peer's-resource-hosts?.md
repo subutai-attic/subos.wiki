@@ -6,7 +6,8 @@ If you can access your report peer's web console you can create a temporary or p
 
 Once you select a specific resource host you can then issue the following command to create a tunnel into the resource host:
 
-```subutai tunnel add localhost -g```
+ - Permanent tunnel: ```subutai tunnel add localhost -g```
+ - Tunnel with TTL 600 seconds: ```subutai tunnel add localhost 600 -g```
 
 ### Step 3: SSH into the RH
 
@@ -20,4 +21,4 @@ Then you can SSH in like so:
 
 **WARNING** make sure to change your default ubuntu password and to destroy the tunnel when you are done using the following command:
 
-```subutai tunnel del localhost ......```
+```subutai tunnel del localhost:22```
