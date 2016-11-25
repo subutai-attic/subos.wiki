@@ -4,8 +4,6 @@
 
 [**Container Backup**](https://github.com/subutai-io/subos/wiki/Container-backup-feature)
 
-[**Subutai Agent workflow**](https://github.com/subutai-io/subos/wiki/Subutai-Agent-workflow)
-
 [**Subutai Network**](https://github.com/subutai-io/subos/wiki/Subutai-Network)
 
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
