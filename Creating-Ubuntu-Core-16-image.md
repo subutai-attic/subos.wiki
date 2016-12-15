@@ -1,6 +1,5 @@
-#Creating custome Ubuntu Core 16#
-
-Process of creating default image well described in following Ubuntu documentation:  https://docs.ubuntu.com/core/en/guides/build-device/image-building
+Process of creating default image well described in following Ubuntu documentation:  
+https://docs.ubuntu.com/core/en/guides/build-device/image-building
 
 For creating image you need to process following steps: 
 
