@@ -8,8 +8,6 @@
 
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
 
-[**HUB Helpers**](https://github.com/subutai-io/subos/wiki/HUB-Helpers)
-
 <details> 
  <summary>[**CLI**](https://github.com/subutai-io/subos/wiki/CLI)</summary>
    [attach](https://github.com/subutai-io/subos/wiki/Attach)		
