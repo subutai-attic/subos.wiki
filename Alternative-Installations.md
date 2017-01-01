@@ -1,20 +1,14 @@
-##Installation of Snappy Ubuntu
-###Installing on Physical Machines###
+###Installing on a Bare Metal###
 
-This HowTo steps you through a peer installation with two physical machines acting as resources hosts:
-
-1. physical machine resource host running the management server container host  
-2. another physical machine resource host to add additional resources to your peer
-
-Physical machine requirements:
+This steps you through a peer installation with a single resource host on a physical machine running the management server container host. The minimum physical machine requirements are:
 
 * CPU: Core i3 or higher  
 * HDD: 8GB or more  
-* HDD2: 8GB or more  
-* MEMORY: 2GB or more  
+* HDD2: 8GB or more (80GB+ recommended) 
+* MEMORY: 2GB or more (8GB+ recommended)
 * NICS: 1
 
-First we install Snappy Ubuntu OS on both physical machines:  
+First we install Snappy Ubuntu OS on the physical machine:  
 
 **Step No** | **Description** | **Commands**
 --- | --- | ---
