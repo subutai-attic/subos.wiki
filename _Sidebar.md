@@ -9,6 +9,17 @@
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
 
 <details> 
+ <summary>[**Installation**](https://github.com/subutai-io/subos/wiki/Installation)</summary>
+   [Introduction](https://github.com/subutai-io/subos/wiki/Installation-Introduction)    
+   [Machine Requirements](https://github.com/subutai-io/subos/wiki/Machine-Requirements)    
+   [Bare Metal](https://github.com/subutai-io/subos/wiki/Bare-Metal)    
+   [VirtualBox](https://github.com/subutai-io/subos/wiki/VirtualBox)    
+   [KVM](https://github.com/subutai-io/subos/wiki/KVM)    
+   [VMWare](https://github.com/subutai-io/subos/wiki/VMWare)    
+   [Parallels](https://github.com/subutai-io/subos/wiki/Parallels)    
+</details>
+
+<details> 
  <summary>[**CLI**](https://github.com/subutai-io/subos/wiki/CLI)</summary>
    [attach](https://github.com/subutai-io/subos/wiki/Attach)		
    [backup](https://github.com/subutai-io/subos/wiki/Backup)		
