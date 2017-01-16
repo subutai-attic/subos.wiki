@@ -1,6 +1,10 @@
 #### Promote
 `promote <container>` - promote Subutai container to a template
 
+Options:  
+
+    --source, -s "<container>"	            set source container for promoting. Note: source container will be stopped and started.
+
 Example:
 
     subutai promote container1
