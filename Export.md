@@ -3,13 +3,17 @@
 
 Options:
 
-    --version, -v <string version>	    template version
-    --size, -s <string size>	        template preferred size ("tiny", "small", "medium", "large", "huge")
+    --version, -v <string version>	template version
+    --size, -s <string size>		template preferred size ("tiny", "small", "medium", "large", "huge")
+    --token, -t <token>				sets the user token for uploading template to Kurjun server
+    --private, -p 					flag sets the private option for template on Kurjun server
 
 Examples:
 
     subutai export container1
     subutai export -v 1.0.1-beta -s medium container2
+    subutai export c1 -t 637b4cb391f0189adfe77ab4b3b4a85730a6f0af13b3751c491b2665d3118770 -p
+    subutai export c2 -t 637b4cb391f0189adfe77ab4b3b4a85730a6f0af13b3751c491b2665d3118770
 
 Description:
 
