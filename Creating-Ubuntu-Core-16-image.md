@@ -167,6 +167,10 @@ system_info:
       templates_dir: /etc/cloud/templates/
       upstart_dir: /etc/init/
    ssh_svcname: ssh
+
+runcmd:
+ - /sbin/resize2fs /dev/sda3
+
 ```
 
 8) Create file which will prevent starting configuration menu:
