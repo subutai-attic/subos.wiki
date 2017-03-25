@@ -171,7 +171,7 @@ system_info:
 
 8) Create file which will prevent starting configuration menu:
 ```
-touch /mnt/writable/system-data/var/lib/console-conf/complete
+touch /mnt/system-data/var/lib/console-conf/complete
 ```
 
 9) Unmount image:
