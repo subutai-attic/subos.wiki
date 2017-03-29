@@ -10,14 +10,12 @@
 
 <details><summary><a href=https://github.com/subutai-io/subos/wiki/Installation><b>Installation</b></a></summary>
    
-   [Introduction](https://github.com/subutai-io/subos/wiki/Installation-Introduction)    
-   [Machine Requirements](https://github.com/subutai-io/subos/wiki/Machine-Requirements)    
-   [Bare Metal](https://github.com/subutai-io/subos/wiki/Bare-Metal)    
-   [VirtualBox](https://github.com/subutai-io/subos/wiki/VirtualBox)    
+   [Introduction](https://github.com/subutai-io/subos/wiki/Alternative-Installations)        
+   [Bare Metal](https://github.com/subutai-io/subos/wiki/Alternative-Installations#installing-on-a-bare-metal)    
+   [VirtualBox](https://github.com/subutai-io/subos/wiki/Alternative-Installations#installing-on-other-hypervisors)    
    [KVM](https://github.com/subutai-io/subos/wiki/KVM)    
    [VMWare](https://github.com/subutai-io/subos/wiki/VMWare)    
-   [Parallels](https://github.com/subutai-io/subos/wiki/Parallels)    
-
+ 
 </details>
 
 <details><summary><a href=https://github.com/subutai-io/subos/wiki/CLI><b>CLI</b></a></summary>
