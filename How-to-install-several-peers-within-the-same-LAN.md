@@ -1,4 +1,4 @@
-By default auto discovery mechanism based on SSDP looking for any available peer in the LAN. It takes Management host address from the first received response. But if withing the same LAN installed several Management host some collisions could appear. 
+By default auto discovery mechanism based on SSDP looking for any available peer in the LAN. It takes Management host address from the first received response. But if within the same LAN installed several Management host some collisions could appear. 
 
 There are some filters that can be applied to avoid such collisions: 
 
