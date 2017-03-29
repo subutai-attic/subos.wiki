@@ -1,4 +1,4 @@
-###Installing on a Bare Metal###
+### Installing on a Bare Metal
 
 This steps you through a peer installation with a single resource host on a physical machine running the management server container host. The minimum physical machine requirements are:
 
@@ -20,7 +20,7 @@ First we install Snappy Ubuntu OS on the physical machine:
 
 **NOTE:** *If you can dd and setup the boot into Snappy without using a surrogate live CD then all the power to you.* 
 
-###Installing on Other Hypervisors###
+### Installing on Other Hypervisors
 
 The only difference with installing on other hypervisors and bare metal machines is just the Snappy installation and adding the extra disk through mechanisms offered by the hypervisor.
 
@@ -59,7 +59,7 @@ INFO[2016-11-07 04:48:52] [password: secret]
 INFO[2016-11-07 04:48:52] [********************]
 ```   
 
-##Network configuration:##
+## Network configuration:
 The Subutai Resource Host requires only single network interface as uplink. It uses this interface for accessing Internet and communicating with other Resource Hosts of the Peer. 
 
 The Subutai Resource Host uses special VLAN for management network. This network contains only traffic for communication between the Management Host and Resources Hosts. This is only service traffic. By default it uses VLAN `2`, but user can change it if required. Configuration file `/var/lib/apps/subutai/current/vlan` contains VLAN value that will be used for management network. To apply changes the Resource Host should be restarted. 
@@ -68,6 +68,6 @@ Subutai containers on each Resource host use NAT technology for getting access t
  
 By default Subutai Resource Host uses DHCP for getting WAN IP address and to be connected to the Internet. 
  
-##Subutai Social quick start
+## Subutai Social quick start
 Your installation is complete.  
 Visit [Quick start page](https://subutai.io/getting-started.html) to learn more about Subutai Social Web Console.
