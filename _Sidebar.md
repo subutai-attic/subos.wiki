@@ -8,8 +8,8 @@
 
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
 
-<details> 
- <summary>Installation</summary>
+<details><summary><a href=https://github.com/subutai-io/subos/wiki/Installation><b>Installation</b></a></summary>
+   
    [Introduction](https://github.com/subutai-io/subos/wiki/Installation-Introduction)    
    [Machine Requirements](https://github.com/subutai-io/subos/wiki/Machine-Requirements)    
    [Bare Metal](https://github.com/subutai-io/subos/wiki/Bare-Metal)    
@@ -17,12 +17,13 @@
    [KVM](https://github.com/subutai-io/subos/wiki/KVM)    
    [VMWare](https://github.com/subutai-io/subos/wiki/VMWare)    
    [Parallels](https://github.com/subutai-io/subos/wiki/Parallels)    
+
 </details>
 
-<details> 
- <summary>CLI</summary>
-   [attach](https://github.com/subutai-io/subos/wiki/Attach)		
-   [backup](https://github.com/subutai-io/subos/wiki/Backup)		
+<details><summary><a href=https://github.com/subutai-io/subos/wiki/CLI><b>CLI</b></a></summary>
+
+   [attach](https://github.com/subutai-io/subos/wiki/Attach)
+   [backup](https://github.com/subutai-io/subos/wiki/Backup)
    [batch](https://github.com/subutai-io/subos/wiki/Batch)		
    [clone](https://github.com/subutai-io/subos/wiki/Clone)		
    [cleanup](https://github.com/subutai-io/subos/wiki/Cleanup)		
@@ -50,8 +51,8 @@
 </details>
 
 
-<details> 
- <summary>FAQ</summary>
+<details><summary><a href=https://github.com/subutai-io/subos/wiki/FAQ><b>FAQ</b></a></summary>
+   
    [What should I do when I see DUP packets when using the ping command?](https://github.com/subutai-io/subos/wiki/What-should-I-do-if-I-see-DUP-packets-during-ping-command%3F)		
    [How can I SSH into my remote peer's resource hosts?](https://github.com/subutai-io/subos/wiki/How-can-I-SSH-into-my-remote-peer's-resource-hosts%3F)	
    [How can I deploy Management template from different branches?](https://github.com/subutai-io/subos/wiki/How-can-I-deploy-Management-template-from-different-branches%3F)
