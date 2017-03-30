@@ -34,7 +34,7 @@
    [info](https://github.com/subutai-io/subos/wiki/Info)   
    [import](https://github.com/subutai-io/subos/wiki/Import)   
    [list](https://github.com/subutai-io/subos/wiki/List)   
-   [map](https://github.com/subutai-io/subos/wiki/Map)
+   [map](https://github.com/subutai-io/subos/wiki/Map)   
    [metrics](https://github.com/subutai-io/subos/wiki/Metrics)   
    [p2p](https://github.com/subutai-io/subos/wiki/P2p)   
    [promote](https://github.com/subutai-io/subos/wiki/Promote)   
