@@ -9,6 +9,7 @@ protocol - specifies required protocol for mapping and might be http, https, tcp
 -d|--domain - should be only specified for http and https protocols mapping
 -c|--cert - path to SSL pem certificate for https protocol
 -p|--policy - balancing methods (round-robin by default, least_time, hash, ip_hash)
+-l|--list - list mapped ports
 -r|--remove - optional flags shows that specified mapping should be removed. If not set, "add" operation is assumed
 ```
 Examples:
@@ -37,6 +38,13 @@ add container to existing example.com domain
 ```
 subutai map http -i 172.16.25.13:80 -e 8080 -d example.com
 192.168.0.1:8080
+```
+list existing mappings
+```
+subutai map -l
+tcp     46558    172.16.31.4:3306
+http    8080     172.16.25.12:80    example.com
+http    8080     172.16.25.13:80    example.com
 ```
 
 Description:
