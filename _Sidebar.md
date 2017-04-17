@@ -8,6 +8,8 @@
 
 [**Snappy Ubuntu**](https://github.com/subutai-io/subos/wiki/Snappy-Ubuntu)
 
+[**Live migration draft**](https://github.com/subutai-io/subos/wiki/Live-migration,-draft)
+
 <details><summary><a href=https://github.com/subutai-io/subos/wiki/Installation><b>Installation</b></a></summary>
    
    [Introduction](https://github.com/subutai-io/subos/wiki/Alternative-Installations)        
