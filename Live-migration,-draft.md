@@ -48,8 +48,29 @@ Besides, we'll meet lots of additional issues to solve during implementation, su
 
 
 
-        
+***
 
+## Update. Command implementation.
+        
+Initial version of migration binding was added to dev branch and now may be tested in following conditions:
+
+- pc-kernel version is 4.4.0-67.88 (run `snap list pc-kernel` to check)
+- master-based containers
+- source RH has root key-based ssh access to destination RH 
        
+First two conditions, as it was already described, are temporarily unsolved bugs, third one - requirement.
+Test scenario:
+
+1) Deploy two resource hosts - A and B
+2) Generate SSH key-pair on A and add public key to authorized keys on B
+3) Clone master template into new container "c1" on A
+4) On peer A execute `subutai migrate c1 -s prepare-data -d <IP of host B> - this command will prepare and send full data backup of container to host B. Container is still running on A. 
+5) If previous step succeeded, on host B run command `subutai migrate c1 -s import-data` - data backup will be deployed on B, container still "stopped"
+6) If previous step succeeded, on host A execute `subutai migrate c1 -s create-dump -d <IP of host B>` - memory dump will be created, **container frozen** and differential data backup with memory dump sent to host B
+7) If previous step succeeded, on host B run `subutai migrate c1 -s restore-dump` - differential backup with memory dump restored and **container continue running** on host B
+
+It is possible to continue migration process only if each step completes successfully. Migration was not completely tested and probably will fail in many different cases; current version of migration algorithm is not "production ready", it is just a start point of development. 
+Since it's not possible to dump shell job inside the container, the easiest way to test "liveness" of this migration is, for example, apply non-persistent iptables rules, create files in /tmp, etc. to see that container runtime persists.     
+
 
 
