@@ -61,7 +61,7 @@ Initial version of migration binding was added to dev branch and now may be test
 First two conditions, as it was already described, are temporarily unsolved bugs, third one - requirement.
 Test scenario:
 
-1) Deploy two resource hosts - A and B
+1) Deploy two resource hosts - let's call it A and B
 2) Generate SSH key-pair on A and add public key to authorized keys on B
 3) Clone master template into new container "c1" on A
 4) On peer A execute `subutai migrate c1 -s prepare-data -d <IP of host B>` - this command will prepare and send full data backup of container to host B. Container is still running on A. 
