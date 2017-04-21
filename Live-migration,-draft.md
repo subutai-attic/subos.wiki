@@ -69,7 +69,7 @@ Test scenario:
 6) If previous step succeeded, on host A execute `subutai migrate c1 -s create-dump -d <IP of host B>` - memory dump will be created, **container frozen** and differential data backup with memory dump sent to host B
 7) If previous step succeeded, on host B run `subutai migrate c1 -s restore-dump` - differential backup with memory dump restored and **container continue running** on host B
 
-It is possible to continue migration process only if each step completes successfully. Migration was not completely tested and probably will fail in many different cases; current version of migration algorithm is not "production ready", it is just a start point of development. 
+It is possible to continue migration process only if each step completes successfully. Migration was not completely tested and probably will fail in many different cases; current version of migration algorithm is not "production ready", it is just a start point of development.    
 Since it's not possible to dump shell job inside the container, the easiest way to test "liveness" of this migration is, for example, apply non-persistent iptables rules, create files in /tmp, etc. to see that container runtime persists.     
 
 
