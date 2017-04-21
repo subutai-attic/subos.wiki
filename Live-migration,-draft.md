@@ -64,7 +64,7 @@ Test scenario:
 1) Deploy two resource hosts - A and B
 2) Generate SSH key-pair on A and add public key to authorized keys on B
 3) Clone master template into new container "c1" on A
-4) On peer A execute `subutai migrate c1 -s prepare-data -d <IP of host B> - this command will prepare and send full data backup of container to host B. Container is still running on A. 
+4) On peer A execute `subutai migrate c1 -s prepare-data -d <IP of host B>` - this command will prepare and send full data backup of container to host B. Container is still running on A. 
 5) If previous step succeeded, on host B run command `subutai migrate c1 -s import-data` - data backup will be deployed on B, container still "stopped"
 6) If previous step succeeded, on host A execute `subutai migrate c1 -s create-dump -d <IP of host B>` - memory dump will be created, **container frozen** and differential data backup with memory dump sent to host B
 7) If previous step succeeded, on host B run `subutai migrate c1 -s restore-dump` - differential backup with memory dump restored and **container continue running** on host B
