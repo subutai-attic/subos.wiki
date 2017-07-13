@@ -58,4 +58,5 @@
    [How can I SSH into my remote peer's resource hosts?](https://github.com/subutai-io/subos/wiki/How-can-I-SSH-into-my-remote-peer's-resource-hosts%3F)   
    [How can I deploy Management template from different branches?](https://github.com/subutai-io/subos/wiki/How-can-I-deploy-Management-template-from-different-branches%3F)   
    [How to install several peers within the same LAN](https://github.com/subutai-io/subos/wiki/How-to-install-several-peers-within-the-same-LAN)   
+   [How do I increase the size of the btrfs disk after installation](https://github.com/subutai-io/subos/wiki/How-do-I-increase-the-size-of-the-btrfs-disk-after-installation%3F)   
 </details>
